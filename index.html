@@ -1268,7 +1268,7 @@ const COMBAT_FEEL={
   turn:2.25, brake:960, chainWindow:1.65, chainCount:3, dashRefund:.35, chainLock:3,
   normalStage:[83,96,110], bossHealth:[1680,2800,4280], opening:1.32, bossRecovery:.78, heartRate:[.5,.32,.5], clearHeal:1, counterWindow:.22, counterInv:.42, hurtInv:.92
 };
-const UPDATE = {ver:"2.1",label:"달밤 외전",notes:["공격·타격·처치 효과음을 또렷하고 힘 있게 다시 만들었어요","맞았을 때 소리가 확실히 들리고, 그 순간 음악이 잠깐 작아져요"] };
+const UPDATE = {ver:"2.2",label:"달밤 외전",notes:["점액탄 발사 방식 카드 8종: 쌍둥이, 연발, 앞뒤, 맴도는, 꼬임, 돌아오는, 왕방울, 사방 뿌리기","효과음을 전체적으로 줄이고, 소리마다 확실히 구분되게 바꿨어요"] };
 // 치장(모자): only = 장착 가능한 스킨. Unity: CosmeticDef
 // mana = 상인 가격(마나석) · only 없으면 모든 스킨. shop:false = 상점에 안 나옴(명예 보상 등)
 const CLEAR_PRIZES=[
@@ -1817,8 +1817,9 @@ const EVOLUTION99={
     ]
   ]
 }};
+const SHOT_WAYS={twin:.36,twinGap:5,burst:.3,gap:.085,back:[.6,.6,.9],helix:[.28,.42],amp:9,turns:11,boom:[.5,.85],heavy:.12,spray:.4,every:[5,4,3],orbit:{r:29,spd:3.3,dmg:.34,cd:.55}};
 const BUILD_RULES={
-  cap:3,shots:36,shard:.45,angle:.58,recall:.55,bounceRange:96,clone:.55,period:.38,cloneCount:3,wave:34,wavePower:.9,
+  cap:3,shots:60,shard:.45,angle:.58,recall:.55,bounceRange:96,clone:.55,period:.38,cloneCount:3,wave:34,wavePower:.9,
   volley:.48,interval:3,feed:1.45,burst:.72,spokes:8
 };
 const BUILD_CARDS=[
@@ -1851,6 +1852,15 @@ const CARDS = {
     { id: "waterLow",  el: "water", line: "low",  kind: "passive", rarity: "common", max: 3, icon: "heart",   name: "물의 장막", desc: "피해를 한 번 막아 주는 물 장막이 주기적으로 생김(단계마다 더 자주)", fx: {} },
     { id: "grassHigh", el: "grass", line: "high", kind: "passive", rarity: "rare",   max: 3, icon: "icoShot", name: "개화 일격", desc: "0.5초 멈춰 있다 쏜 원소탄 위력 +40%(단계마다 +40%)", fx: {} },
     { id: "grassLow",  el: "grass", line: "low",  kind: "passive", rarity: "common", max: 3, icon: "heart",   name: "광합성",   desc: "주기적으로 하트 1 회복(단계마다 더 자주)", fx: {} },
+    // (2.2) 발사 방식: 점액탄이 나가는 모양이 바뀜. 서로 겹쳐 쓸 수 있음(shot = 발사 방식 카드)
+    { id: "shotTwin",  shot: 1, kind: "passive", rarity: "rare",   max: 2, icon: "icoShot", name: "쌍둥이 탄",   desc: "점액탄이 나란히 한 발 더 나감", fx: {} },
+    { id: "shotBurst", shot: 1, kind: "passive", rarity: "rare",   max: 3, icon: "icoShot", name: "연발 탄",     desc: "쏠 때마다 작은 탄이 한 발씩 더 이어짐", fx: {} },
+    { id: "shotBack",  shot: 1, kind: "passive", rarity: "common", max: 3, icon: "icoShot", name: "앞뒤 쏘기",   desc: "뒤로도 한 발. 두 번째는 양옆까지, 세 번째는 더 강하게", fx: {} },
+    { id: "shotOrbit", shot: 1, kind: "passive", rarity: "epic",   max: 3, icon: "icoShot", name: "맴도는 점액", desc: "점액탄 두 발이 몸 주위를 돌며 공격(단계마다 +1발)", fx: {} },
+    { id: "shotHelix", shot: 1, kind: "passive", rarity: "rare",   max: 2, icon: "icoShot", name: "꼬임 탄",   desc: "서로 꼬이며 날아가는 관통탄 두 발 추가", fx: {} },
+    { id: "shotBoom",  shot: 1, kind: "passive", rarity: "rare",   max: 2, icon: "icoShot", name: "돌아오는 탄", desc: "점액탄이 되돌아오며 한 번 더 공격", fx: {} },
+    { id: "shotHeavy", shot: 1, kind: "passive", rarity: "common", max: 3, icon: "icoShot", name: "왕방울 탄",   desc: "점액탄이 커지고 한 명 더 관통, 위력 +12%", fx: {} },
+    { id: "shotSpray", shot: 1, kind: "passive", rarity: "epic",   max: 3, icon: "icoShot", name: "사방 뿌리기", desc: "다섯 번째 공격마다 여덟 방향으로 발사(단계마다 더 자주)", fx: {} },
     { id: "hp",     kind: "passive", rarity: "common", max: 3, icon: "heart",   name: "말랑 심장",   desc: "최대 하트 +1, 하트 1 회복",     fx: { maxHp: 1, heal: 1 } },
     { id: "snack",  kind: "passive", rarity: "common", max: 9, icon: "heart",   name: "젤리 간식",   desc: "하트 2 회복",                  fx: { heal: 2 }, need: "hurt" },
     { id: "spd",    kind: "passive", rarity: "common", max: 3, icon: "icoSpd",  name: "미끄덩",      desc: "이동 속도 +8%",                fx: { spd: 0.08 } },
@@ -2499,7 +2509,7 @@ const RAID = {
   ]
 };
 
-return { get LOBBY_FRAMES() { return LOBBY_FRAMES; }, get CFG() { return CFG; }, get DIFFS() { return DIFFS; }, get SKINS() { return SKINS; }, get BURST_CREST() { return BURST_CREST; }, get COMBAT_FEEL() { return COMBAT_FEEL; }, get UPDATE() { return UPDATE; }, get CLEAR_PRIZES() { return CLEAR_PRIZES; }, get STAMPS112() { return STAMPS112; }, get BOSS_PRIZES() { return BOSS_PRIZES; }, get BOSS_REWARD() { return BOSS_REWARD; }, get CODEX_REWARDS() { return CODEX_REWARDS; }, get HATS() { return HATS; }, get SHOP() { return SHOP; }, get SITE_ART() { return SITE_ART; }, get EXPLORE() { return EXPLORE; }, get FORAGE() { return FORAGE; }, get TRAIL() { return TRAIL; }, get MANA() { return MANA; }, get SLIME_BASE() { return SLIME_BASE; }, get BRIGHT() { return BRIGHT; }, get PALETTE() { return PALETTE; }, get FOREST() { return FOREST; }, get MODES() { return MODES; }, get FORK() { return FORK; }, get SPECIES() { return SPECIES; }, get BIOMES() { return BIOMES; }, get BOSS_TINT() { return BOSS_TINT; }, get SPAWN_TINT() { return SPAWN_TINT; }, get WILD_TINT() { return WILD_TINT; }, get OBST_ART() { return OBST_ART; }, get DANGER() { return DANGER; }, get LOBBY_V2() { return LOBBY_V2; }, get LOBBY() { return LOBBY; }, get META() { return META; }, get STAGES() { return STAGES; }, get ENEMIES() { return ENEMIES; }, get STAGE_EVENTS() { return STAGE_EVENTS; }, get SLOT_N() { return SLOT_N; }, get SKILL_COST() { return SKILL_COST; }, get SKILLS() { return SKILLS; }, get EVOLUTION99() { return EVOLUTION99; }, get BUILD_RULES() { return BUILD_RULES; }, get BUILD_CARDS() { return BUILD_CARDS; }, get CARDS() { return CARDS; }, get SPRITES() { return SPRITES; }, get GOO() { return GOO; }, get JUICE() { return JUICE; }, get ELEMENTS() { return ELEMENTS; }, get STYLE96() { return STYLE96; }, get PAIRS96() { return PAIRS96; }, get PHASE96() { return PHASE96; }, get FIRST_ELEMENTS() { return FIRST_ELEMENTS; }, get ELEMENT_MATCHUPS() { return ELEMENT_MATCHUPS; }, get FIELD_DEFS() { return FIELD_DEFS; }, get FIELD_REACTIONS() { return FIELD_REACTIONS; }, get SKILL_DEFS() { return SKILL_DEFS; }, get SKILL_BRANCHES() { return SKILL_BRANCHES; }, get BRANCH_NAMES() { return BRANCH_NAMES; }, get branchName() { return branchName; }, get ULTIMATE_CONFIG() { return ULTIMATE_CONFIG; }, get CREATURE_MOVES() { return CREATURE_MOVES; }, get SALVO112() { return SALVO112; }, get BOSS_COMBAT() { return BOSS_COMBAT; }, get SIGNATURES() { return SIGNATURES; }, get EXTRA_ATTACKS() { return EXTRA_ATTACKS; }, get ORE_SPACE() { return ORE_SPACE; }, get FIELD_FLORA() { return FIELD_FLORA; }, get ELEMENT_MOBS() { return ELEMENT_MOBS; }, get ELITE_ATTACKS() { return ELITE_ATTACKS; }, get ELITE_SPAWN_KINDS() { return ELITE_SPAWN_KINDS; }, get CARD_RECOMMEND_RARITY() { return CARD_RECOMMEND_RARITY; }, get RUSH113() { return RUSH113; }, get ELEMENT_CONCEPT113() { return ELEMENT_CONCEPT113; }, get ELEMENT_HARD() { return ELEMENT_HARD; }, get SCALE113() { return SCALE113; }, get TIER113() { return TIER113; }, get TACTICAL_WAVES() { return TACTICAL_WAVES; }, get PICKUP_TUNING() { return PICKUP_TUNING; }, get REACTION_LABELS() { return REACTION_LABELS; }, get REBOOT() { return REBOOT; }, get BOSS_DEFS() { return BOSS_DEFS; }, get SANCTUARY_NAMES() { return SANCTUARY_NAMES; }, get SANCTUARY() { return SANCTUARY; }, get FOREST_HUB() { return FOREST_HUB; }, get ELEMENT_BEHAVIOR() { return ELEMENT_BEHAVIOR; }, get ARENA() { return ARENA; }, get FIELD_RULES() { return FIELD_RULES; }, get RULE_TEXT() { return RULE_TEXT; }, get COMBOS125() { return COMBOS125; }, get BOSS_INTRO() { return BOSS_INTRO; }, get MOB_PREFIX() { return MOB_PREFIX; }, get MOB_BASE() { return MOB_BASE; }, get mobName() { return mobName; }, get CODEX() { return CODEX; }, get X122() { return X122; }, get BOSS_FORM() { return BOSS_FORM; }, get artUsed() { return artUsed; }, get rebootUsed() { return rebootUsed; }, get JUNK() { return JUNK; }, get JUNK17() { return JUNK17; }, get SPOTS() { return SPOTS; }, get RAID() { return RAID; } };
+return { get LOBBY_FRAMES() { return LOBBY_FRAMES; }, get CFG() { return CFG; }, get DIFFS() { return DIFFS; }, get SKINS() { return SKINS; }, get BURST_CREST() { return BURST_CREST; }, get COMBAT_FEEL() { return COMBAT_FEEL; }, get UPDATE() { return UPDATE; }, get CLEAR_PRIZES() { return CLEAR_PRIZES; }, get STAMPS112() { return STAMPS112; }, get BOSS_PRIZES() { return BOSS_PRIZES; }, get BOSS_REWARD() { return BOSS_REWARD; }, get CODEX_REWARDS() { return CODEX_REWARDS; }, get HATS() { return HATS; }, get SHOP() { return SHOP; }, get SITE_ART() { return SITE_ART; }, get EXPLORE() { return EXPLORE; }, get FORAGE() { return FORAGE; }, get TRAIL() { return TRAIL; }, get MANA() { return MANA; }, get SLIME_BASE() { return SLIME_BASE; }, get BRIGHT() { return BRIGHT; }, get PALETTE() { return PALETTE; }, get FOREST() { return FOREST; }, get MODES() { return MODES; }, get FORK() { return FORK; }, get SPECIES() { return SPECIES; }, get BIOMES() { return BIOMES; }, get BOSS_TINT() { return BOSS_TINT; }, get SPAWN_TINT() { return SPAWN_TINT; }, get WILD_TINT() { return WILD_TINT; }, get OBST_ART() { return OBST_ART; }, get DANGER() { return DANGER; }, get LOBBY_V2() { return LOBBY_V2; }, get LOBBY() { return LOBBY; }, get META() { return META; }, get STAGES() { return STAGES; }, get ENEMIES() { return ENEMIES; }, get STAGE_EVENTS() { return STAGE_EVENTS; }, get SLOT_N() { return SLOT_N; }, get SKILL_COST() { return SKILL_COST; }, get SKILLS() { return SKILLS; }, get EVOLUTION99() { return EVOLUTION99; }, get SHOT_WAYS() { return SHOT_WAYS; }, get BUILD_RULES() { return BUILD_RULES; }, get BUILD_CARDS() { return BUILD_CARDS; }, get CARDS() { return CARDS; }, get SPRITES() { return SPRITES; }, get GOO() { return GOO; }, get JUICE() { return JUICE; }, get ELEMENTS() { return ELEMENTS; }, get STYLE96() { return STYLE96; }, get PAIRS96() { return PAIRS96; }, get PHASE96() { return PHASE96; }, get FIRST_ELEMENTS() { return FIRST_ELEMENTS; }, get ELEMENT_MATCHUPS() { return ELEMENT_MATCHUPS; }, get FIELD_DEFS() { return FIELD_DEFS; }, get FIELD_REACTIONS() { return FIELD_REACTIONS; }, get SKILL_DEFS() { return SKILL_DEFS; }, get SKILL_BRANCHES() { return SKILL_BRANCHES; }, get BRANCH_NAMES() { return BRANCH_NAMES; }, get branchName() { return branchName; }, get ULTIMATE_CONFIG() { return ULTIMATE_CONFIG; }, get CREATURE_MOVES() { return CREATURE_MOVES; }, get SALVO112() { return SALVO112; }, get BOSS_COMBAT() { return BOSS_COMBAT; }, get SIGNATURES() { return SIGNATURES; }, get EXTRA_ATTACKS() { return EXTRA_ATTACKS; }, get ORE_SPACE() { return ORE_SPACE; }, get FIELD_FLORA() { return FIELD_FLORA; }, get ELEMENT_MOBS() { return ELEMENT_MOBS; }, get ELITE_ATTACKS() { return ELITE_ATTACKS; }, get ELITE_SPAWN_KINDS() { return ELITE_SPAWN_KINDS; }, get CARD_RECOMMEND_RARITY() { return CARD_RECOMMEND_RARITY; }, get RUSH113() { return RUSH113; }, get ELEMENT_CONCEPT113() { return ELEMENT_CONCEPT113; }, get ELEMENT_HARD() { return ELEMENT_HARD; }, get SCALE113() { return SCALE113; }, get TIER113() { return TIER113; }, get TACTICAL_WAVES() { return TACTICAL_WAVES; }, get PICKUP_TUNING() { return PICKUP_TUNING; }, get REACTION_LABELS() { return REACTION_LABELS; }, get REBOOT() { return REBOOT; }, get BOSS_DEFS() { return BOSS_DEFS; }, get SANCTUARY_NAMES() { return SANCTUARY_NAMES; }, get SANCTUARY() { return SANCTUARY; }, get FOREST_HUB() { return FOREST_HUB; }, get ELEMENT_BEHAVIOR() { return ELEMENT_BEHAVIOR; }, get ARENA() { return ARENA; }, get FIELD_RULES() { return FIELD_RULES; }, get RULE_TEXT() { return RULE_TEXT; }, get COMBOS125() { return COMBOS125; }, get BOSS_INTRO() { return BOSS_INTRO; }, get MOB_PREFIX() { return MOB_PREFIX; }, get MOB_BASE() { return MOB_BASE; }, get mobName() { return mobName; }, get CODEX() { return CODEX; }, get X122() { return X122; }, get BOSS_FORM() { return BOSS_FORM; }, get artUsed() { return artUsed; }, get rebootUsed() { return rebootUsed; }, get JUNK() { return JUNK; }, get JUNK17() { return JUNK17; }, get SPOTS() { return SPOTS; }, get RAID() { return RAID; } };
 })();
 __M.resources = (() => {
 const {CFG,ORE_SPACE} = __M.data;
@@ -4368,7 +4378,7 @@ const {setPlus,plusStep,moveMul} = __M.plus125;
 const {setRaid,raidInit,raidStep,raidKill,raidSpeed} = __M.raid;
 const {setArena,arenaStep,cleared} = __M.arena;
 const {grantStones,pullPickup,oreOverlap,separatePlant} = __M.resources;
-const {ELEMENT_HARD,EVOLUTION99: E99,STYLE96,PAIRS96,BUILD_CARDS,BUILD_RULES: BR,BOSS_COMBAT: BC,SIGNATURES,EXTRA_ATTACKS,CREATURE_MOVES: MOVES,REBOOT,SANCTUARY,BOSS_DEFS,TACTICAL_WAVES: TW,PICKUP_TUNING: PICK} = __M.data;
+const {ELEMENT_HARD,EVOLUTION99: E99,STYLE96,PAIRS96,BUILD_CARDS,BUILD_RULES: BR,SHOT_WAYS: SW,BOSS_COMBAT: BC,SIGNATURES,EXTRA_ATTACKS,CREATURE_MOVES: MOVES,REBOOT,SANCTUARY,BOSS_DEFS,TACTICAL_WAVES: TW,PICKUP_TUNING: PICK} = __M.data;
 const {eliteAttack,eliteStep} = __M.elite;
 // 순수 게임 로직: DOM·렌더 의존 없음. 같은 seed + 같은 입력 → 같은 결과 (Unity C# 1:1 포팅 대상).
 // 오픈월드(무한 맵) · 적 고정 HP · 기술 칸 3칸(버튼 3개, 처음엔 돌진) · 강화석으로 강화 · 처치 자리에 적 색 웅덩이
@@ -5352,6 +5362,7 @@ function concept113(s, dt) {
   const p = s.p, C = s.cards, L = EC.lines;
   if (s.heat113 && s.t - (s.heatT113 || 0) > L.heat.gap) s.heat113 = 0;
   p.still113 = Math.hypot(p.vx, p.vy) < 8 && p.dashT <= 0 ? (p.still113 || 0) + dt : 0;
+  wayStep(s);
   if (C.fireLow && (s.aura113 = (s.aura113 ?? L.aura.every) - dt) <= 0) {
     s.aura113 = L.aura.every; const c = El.cast(s, "shot"), n = c.damage * L.aura.power * C.fireLow;
     for (const e of [...s.en]) if (!e.dead && e.st !== "enter" && dist(e, p) <= L.aura.r && !peacefulCreature(s, e)) El.elementalDamage(s, c, e, n, dmgEnemy, 0, 0, "aura");
@@ -5649,6 +5660,39 @@ function secondary(s,pos,a,power,kind,skip=0,pierce=0){
   cast.turn=kind==="nova"&&path99(s,"nova95")==="A"?E99.turn:0;
   s.shots.push({cast,secondary:kind,x:pos.x,y:pos.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.8,r:2.5,pierce,hits:0,hitIds:skip?[skip]:[]});
 }
+// (2.2) 발사 방식: 본체 탄(m)에 카드만큼 탄을 더함
+function moreShot(s,m,x,y,a,power,kind,o){
+  if(s.shots.length>=BR.shots)return null;const v=Math.hypot(m.vx,m.vy),b={cast:{...m.cast,damage:m.cast.damage*power,turn:0},secondary:kind,x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:m.life,r:Math.max(2.5,m.r*.9),pierce:0,hits:0,hitIds:[],...o};
+  s.shots.push(b);return b;
+}
+function shotWays(s,a,m){
+  const C=s.cards,p=s.p,nx=-Math.sin(a),ny=Math.cos(a);
+  if(C.shotHeavy){m.heavy=C.shotHeavy;m.r+=1.8*C.shotHeavy;m.pierce+=C.shotHeavy;m.cast.damage*=1+SW.heavy*C.shotHeavy;}
+  if(C.shotTwin){const g=SW.twinGap*(1+(m.heavy||0)*.3);if(C.shotTwin>1){for(const k of [-1,1])moreShot(s,m,p.x+nx*g*1.5*k,p.y+ny*g*1.5*k,a,SW.twin,"twin",{heavy:m.heavy});}else{moreShot(s,m,p.x-nx*g,p.y-ny*g,a,SW.twin,"twin",{heavy:m.heavy});m.x+=nx*g;m.y+=ny*g;}}
+  if(C.shotBack){const w=SW.back[C.shotBack-1];for(const k of C.shotBack>1?[Math.PI,Math.PI/2,-Math.PI/2]:[Math.PI])moreShot(s,m,p.x,p.y,a+k,w,"back");}
+  if(C.shotHelix)for(const k of [-1,1])moreShot(s,m,p.x,p.y,a,SW.helix[C.shotHelix-1],"helix",{weave:k,wt:0,pierce:2});
+  if(C.shotBoom)m.boom=SW.boom[C.shotBoom-1];
+  if(C.shotBurst)s.el.burst22={n:C.shotBurst,next:s.t+SW.gap};
+  if(C.shotSpray&&(p.spray22=((p.spray22||0)+1)%SW.every[C.shotSpray-1])===0)for(let i=1;i<8;i++)moreShot(s,m,p.x,p.y,a+i*Math.PI/4,SW.spray,"spray",{life:m.life*.8});
+}
+function orbitPos(s){
+  const n=s.cards?.shotOrbit&&s.el&&!s.bm&&s.mode==="play"?1+s.cards.shotOrbit:0,O=SW.orbit;
+  return Array.from({length:n},(_,i)=>{const a=s.t*O.spd+i*Math.PI*2/n;return{i,a,x:s.p.x+Math.cos(a)*O.r,y:s.p.y-3+Math.sin(a)*O.r*.8};});
+}
+function wayStep(s){
+  if(s.bm)return;const p=s.p,q=s.el.burst22;
+  if(q&&s.t>=q.next){
+    const t=viewTarget(s,p.x,p.y),a=t?Math.atan2(t.y-p.y,t.x-p.x):Math.atan2(p.fy,p.fx);secondary(s,p,a,SW.burst,"burst");s.ev.push({type:"burst22",x:p.x,y:p.y});
+    if(--q.n<=0)delete s.el.burst22;else q.next=s.t+SW.gap;
+  }
+  const L=orbitPos(s);if(!L.length)return;
+  const c=El.cast(s,"shot"),H22=s.el.orbit22??={};c.damage*=SW.orbit.dmg;
+  for(const o of L)for(const e of [...s.en]){
+    if(e.dead||e.st==="enter"||e.calm||(H22[e.id+":"+o.i]||0)>s.t||Math.hypot(e.x-o.x,e.y-o.y)>ENEMIES[e.kind].r*(e.fieldScale||1)+5||peacefulCreature(s,e))continue;
+    H22[e.id+":"+o.i]=s.t+SW.orbit.cd;El.elementalDamage(s,c,e,c.damage,dmgEnemy,(e.x-p.x)*.02,(e.y-p.y)*.02,"shot");
+  }
+  if(Object.keys(H22).length>240)s.el.orbit22={};
+}
 function wings(s,pos,a,scale=1){
   for(const d of [-1,1])secondary(s,pos,a+d*.32,BR.volley*scale,"fan");
 }
@@ -5841,7 +5885,7 @@ function stepCore(s, inp, dt) {
     }
     if(s.cards.grassHigh&&(p.still113||0)>=EC.lines.bloom.still){c.damage*=1+EC.lines.bloom.power*s.cards.grassHigh;p.still113=0;s.ev.push({type:"bloom113",x:p.x,y:p.y});}   // (1.13) 개화 일격
     s.shots.push({cast:c,primary:true,big:big||fed,fed,x:p.x,y:p.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:o.life*v/speed,r:fed?6:o.r,pierce:fed?(path99(s,"feast95")==="B"?Number.MAX_SAFE_INTEGER:evolved97(s)?4:2):0,hits:0,hitIds:[]});
-    if(s.bm)bmShot(s,a,speed,c);   // (1.22) 고대진화: 3갈래 탄
+    if(s.bm)bmShot(s,a,speed,c);else shotWays(s,a,s.shots[s.shots.length-1]);   // (1.22) 고대진화: 3갈래 탄
     const counter110=releaseCapture(s,a);
     s.ev.push({type:"shoot",dx:Math.cos(a),dy:Math.sin(a),big,counter110});
   } else if (!s.el && want("shot")) {
@@ -5869,6 +5913,8 @@ function stepCore(s, inp, dt) {
         b.vx=v*Math.cos(angle); b.vy=v*Math.sin(angle);
       }
     }
+    if(b.weave){const v=Math.hypot(b.vx,b.vy)||1,k=SW.amp*b.weave*(Math.sin((b.wt+dt)*SW.turns)-Math.sin(b.wt*SW.turns));b.wt+=dt;b.x-=b.vy/v*k;b.y+=b.vx/v*k;}
+    if(b.back22){const d=Math.hypot(p.x-b.x,p.y-b.y)||1,v=SKILL_DEFS.shot.speed*1.15;b.vx+=((p.x-b.x)/d*v-b.vx)*Math.min(1,dt*9);b.vy+=((p.y-b.y)/d*v-b.vy)*Math.min(1,dt*9);if(d<9)b.life=0;}
     b.life -= dt; b.x += b.vx * dt; b.y += b.vy * dt;
     for (const e of s.en) {
       if (e.dead || b.hits > b.pierce || b.hitIds.includes(e.id) || Math.hypot(e.x - b.x, e.y - b.y) > b.r + ENEMIES[e.kind].r*(e.fieldScale||1)) continue;
@@ -5913,7 +5959,8 @@ function stepCore(s, inp, dt) {
       (b.oreIds || (b.oreIds = [])).push(o.id); oreStrike(s, o, b.x - b.vx * 0.02, b.y - b.vy * 0.02); b.hits++;
       if (b.hits > b.pierce) b.life = 0; break;
     }
-    if(b.life<=0&&CFG.buildCards&&s.cards.reflux95&&!b.home&&(b.primary||b.secondary==="shard")&&b.cast.field===s.el.field){
+    if(b.life<=0&&b.boom&&!b.back22&&!b.home&&s.el&&b.cast.field===s.el.field){b.back22=true;b.life=1.4;b.hits=0;b.hitIds=b.hitIds.slice(-1);b.hitE=false;b.pierce=6;b.primary=false;b.secondary="boom";b.cast={...b.cast,damage:b.cast.damage*b.boom,turn:0};}   // 되돌아옴
+    if(b.life<=0&&!b.back22&&CFG.buildCards&&s.cards.reflux95&&!b.home&&(b.primary||b.secondary==="shard")&&b.cast.field===s.el.field){
       const t=bounceTarget(s,b);
       if(t){b.home=true;b.target=t.id;b.life=1.45;b.cast={...b.cast,damage:b.cast.damage*BR.recall,turn:0};
         b.hits=0;b.hitE=false;b.pierce=evolved97(s)?4:1;}
@@ -6491,6 +6538,10 @@ function rollOffer(s, boss = false) {
   return withBuild(s, boss, pick);
 }
 function withBuild(s, boss, pick) {
+  if(s.el&&!boss&&!s.bm&&s.event!=="boss"&&s.picks%2===0&&!pick.some(c=>c.shot)){
+    const L=CARDS.pool.filter(c=>c.shot&&(s.cards[c.id]||0)<c.max),j=pick.findLastIndex(c=>c.kind!=="skill"&&!c.branch),k=j<0?pick.findLastIndex(c=>!c.branch):j,dice={rs:(s.rs|0)^0x51ed};
+    if(L.length&&k>=0&&rand(dice)<.75){const c=L[Math.floor(rand(dice)*L.length)];pick[k]={...c};}
+  }
   if(CFG.buildCards&&s.el&&!boss&&s.picks%2===1){
     let index=s.picks===1?pick.length-1:-1;
     for(let j=pick.length-1;index<0&&j>=0;j--)if(pick[j].kind!=="skill"&&!pick[j].fx?.heal)index=j;
@@ -6637,7 +6688,7 @@ function recommendCard(s,offer) {
   return best;
 }
 
-return { get biomeOf() { return biomeOf; }, get obstAt() { return obstAt; }, get tileKey() { return tileKey; }, get createGame() { return createGame; }, get restoreElements() { return restoreElements; }, get has() { return has; }, get canUse() { return canUse; }, get equip() { return equip; }, get unequip() { return unequip; }, get skillMax() { return skillMax; }, get upgradeCost() { return upgradeCost; }, get upgrade() { return upgrade; }, get peacefulCreature() { return peacefulCreature; }, get gooNeed() { return gooNeed; }, get gooAwake() { return gooAwake; }, get forkCost() { return forkCost; }, get forkChoose() { return forkChoose; }, get forkBuy() { return forkBuy; }, get stageDur() { return stageDur; }, get afterStep() { return afterStep; }, get step() { return step; }, get cardCost() { return cardCost; }, get cardList() { return cardList; }, get tierCard() { return tierCard; }, get elementUpgradeCost() { return elementUpgradeCost; }, get manualElementUpgrade() { return manualElementUpgrade; }, get pickCard() { return pickCard; }, get lobbyLayout() { return lobbyLayout; }, get lobbyRoom() { return lobbyRoom; }, get createLobby() { return createLobby; }, get stepLobby() { return stepLobby; }, get recommendCards() { return recommendCards; }, get recommendCard() { return recommendCard; } };
+return { get biomeOf() { return biomeOf; }, get obstAt() { return obstAt; }, get tileKey() { return tileKey; }, get createGame() { return createGame; }, get restoreElements() { return restoreElements; }, get has() { return has; }, get canUse() { return canUse; }, get equip() { return equip; }, get unequip() { return unequip; }, get skillMax() { return skillMax; }, get upgradeCost() { return upgradeCost; }, get upgrade() { return upgrade; }, get peacefulCreature() { return peacefulCreature; }, get gooNeed() { return gooNeed; }, get gooAwake() { return gooAwake; }, get forkCost() { return forkCost; }, get forkChoose() { return forkChoose; }, get forkBuy() { return forkBuy; }, get stageDur() { return stageDur; }, get orbitPos() { return orbitPos; }, get afterStep() { return afterStep; }, get step() { return step; }, get cardCost() { return cardCost; }, get cardList() { return cardList; }, get tierCard() { return tierCard; }, get elementUpgradeCost() { return elementUpgradeCost; }, get manualElementUpgrade() { return manualElementUpgrade; }, get pickCard() { return pickCard; }, get lobbyLayout() { return lobbyLayout; }, get lobbyRoom() { return lobbyRoom; }, get createLobby() { return createLobby; }, get stepLobby() { return stepLobby; }, get recommendCards() { return recommendCards; }, get recommendCard() { return recommendCard; } };
 })();
 __M.autobot = (() => {
 // (1.13) 자동 플레이 봇: tools/bot.mjs(노드 밸런스 측정)와 게임 안 개발자 모드 자동 플레이가 함께 씀
@@ -8159,7 +8210,7 @@ return { get junkArt() { return junkArt; }, get spotArt() { return spotArt; }, g
 })();
 __M.fxart = (() => {
 // (1.5) 이펙트: 정해진 그림 몇 장이 아니라 매 순간 모양을 새로 계산함(끊김 없음). 한 이펙트 = 이어진 한 덩어리, 같은 조각을 줄 세우지 않음
-const { EL, F, O, stroke, leafS, mix } = __M.vec;
+const { EL, F, O, stroke, leafS, mix, extend } = __M.vec;
 const PI2=Math.PI*2,h1=(i,s)=>{let h=Math.imul(i+11,374761393)+Math.imul((s|0)+7,668265263);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296;};
 const cl=v=>v<0?0:v>1?1:v,ez=u=>1-(1-u)**3,es=u=>u*u*(3-2*u);
 // 매끈하게 이어진 닫힌 곡선(점 사이 가운데를 지나감)
@@ -8312,6 +8363,20 @@ function bloomFx(g,x,y,R,u,seed){
   for(let r=0;r<2;r++)for(let i=0,n=r?5:8;i<n;i++){const q=(i+.5*r+.3*h1(i,seed+r))/n*PI2+seed+u*.5,d=o*R*.55*(.7+.6*h1(i,seed+4)),l=R*(r?.62:1)*k*(.86+.28*h1(i+3,seed));leafS(g,x+Math.cos(q)*(1.500+d),y+Math.sin(q)*(1.500+d)*.78+o*2,l*(1-o*.35),q+o*.6*(h1(i,seed)-.5),r?"#fff0f4":i%2?"#ffb3cb":"#ff93b8");}
   if(o<.6)O(g,x,y,2.300*k*(1-o),2*k*(1-o),"#ffe27a");for(let i=0;i<5;i++){const q=h1(i,seed+9)*PI2,d=R*(.5+ez(u)*(.6+.5*h1(i,seed+6)));O(g,x+Math.cos(q)*d,y+Math.sin(q)*d*.78,.9*(1-u),.9*(1-u),E.y);}g.restore();
 }
+// (2.2) 발사 방식 카드 그림: 점액탄이 어떻게 날아가는지 그대로 보여 줌
+const mini=(g,x,y,k=1)=>{O(g,x,y+3.900*k,4.900*k,1.300*k,"rgba(20,40,60,.35)");const p=new Path2D(),P=[];for(let i=0;i<20;i++){const a=i/20*PI2,s=Math.sin(a);P.push([x+Math.cos(a)*5*k,y+(s>0?s*3.300:s*4.700)*k]);}loop(p,P);F(g,p,"#4aa85c");O(g,x-.4*k,y-.7*k,4.200*k,3.500*k,"#8fe07c");O(g,x-1.500*k,y+.4*k,.75*k,1*k,"#17302c");O(g,x+1.700*k,y+.4*k,.75*k,1*k,"#17302c");O(g,x-2*k,y-2.500*k,1.300*k,.7*k,"#e6ffd6");};
+const go=(g,x,y,a,k)=>mobShotFx(g,"water","",x,y,Math.cos(a),Math.sin(a),k,.4,2,1);
+const WAYS={
+  shotTwin:g=>{go(g,17.500,7,-.5,1.050);go(g,18.500,17,-.5,1.050);},
+  shotBurst:g=>{go(g,20,6.500,-.62,.98);go(g,13.500,11.500,-.62,.82);go(g,7.500,16.200,-.62,.66);},
+  shotBack:g=>{go(g,20,12,0,.78);go(g,4,12,Math.PI,.78);mini(g,12,12.500,.95);},
+  shotOrbit:g=>{const P=[];for(let i=0;i<=28;i++){const a=i/28*PI2;P.push([12+Math.cos(a)*9.300,12+Math.sin(a)*8,.55+.3*Math.sin(a*3)]);}stroke(g,P,"#a9dcff");mini(g,12,12.500,.9);for(let i=0;i<3;i++){const a=i*PI2/3-.5;go(g,12+Math.cos(a)*9.300,12+Math.sin(a)*8,a+1.571,.56);}},
+  shotHelix:g=>{for(const [s,c] of [[1,"#5bb8f2"],[-1,"#2b74c4"]]){const P=[];for(let i=0;i<=18;i++){const u=i/18,x=2+u*17;P.push([x,12+s*Math.sin(u*7.500)*5.500,.3+u*1.800]);}stroke(g,P,c);}go(g,19.500,8,.5,.72);go(g,19.500,16.500,-.5,.72);},
+  shotBoom:g=>{const P=[];for(let i=0;i<=18;i++){const a=-2.700+i/18*4.700;P.push([12.500+Math.cos(a)*7.300,12+Math.sin(a)*7.300,.3+i/18*2.100]);}stroke(g,P,"#a9dcff");go(g,9.300,18.600,3.300,.98);},
+  shotHeavy:g=>go(g,14.500,10,-.7,1.500),
+  shotSpray:g=>{for(let i=0;i<8;i++){const a=i/8*PI2+.2;go(g,12+Math.cos(a)*9.300,12+Math.sin(a)*9.300,a,.55);}mini(g,12,12.500,.78);}
+};
+extend(id=>id.startsWith("card:")&&WAYS[id.slice(5)]?[24,24,WAYS[id.slice(5)],0,1]:null);
 
 return { get splat() { return splat; }, get hitFx() { return hitFx; }, get gooFx() { return gooFx; }, get puffFx() { return puffFx; }, get ringFx() { return ringFx; }, get waveFx() { return waveFx; }, get pillarFx() { return pillarFx; }, get slashFx() { return slashFx; }, get dashFx() { return dashFx; }, get shotFx() { return shotFx; }, get glint() { return glint; }, get mobShotFx() { return mobShotFx; }, get veilFx() { return veilFx; }, get bubbleFx() { return bubbleFx; }, get riseFx() { return riseFx; }, get bloomFx() { return bloomFx; } };
 })();
@@ -8329,7 +8394,7 @@ const { CREATURE_MOVES, FIELD_FLORA, ELEMENT_MOBS } = __M.data;
 const { BOSS_COMBAT, ELEMENTS, FIELD_DEFS, CFG, ENEMIES, PALETTE, JUICE, SKINS, GOO, FOREST, DANGER, META, SKILLS: SK0, SKILLS, FORAGE, HATS } = __M.data;
 const { FORAGE_ANIM } = __M.forageArt;
 const { PNG_LOBBY, PNG_ART } = __M.pngArt;
-const { biomeOf, obstAt } = __M.core;
+const { biomeOf, obstAt, orbitPos } = __M.core;
 const V = __M.vec;
 const { RAID: RX, JUNK, SPOTS } = __M.data;
 const { junkArt, spotArt, ringArt, toadBig, bagArt, scarfArt, bangArt, floorArt, propArt, PBOX } = __M.raidart;
@@ -10035,6 +10100,7 @@ function createRenderer(ctx, atlas, hooks = {}) {
     st.sk = st.sk.filter(q => q.t < q.dur);
     if (st.emitFrame && p.satedT > 0 && frame % 6 === 0) burst(p.x + rnd(-6, 6), p.y + 2, 1, [7], 10, 0.4, -40);
 
+    if(s.el&&!s.lobby)for(const o of orbitPos(s)){const id=s.el.id;light(o.x,o.y,26,V.EL[id].a,.4);ell(o.x-ox,o.y+7-oy,4,1.5,SHC,.3);FX.shotFx(ctx,id,o.x-ox,o.y-oy,-Math.sin(o.a),Math.cos(o.a)*.8,.92,s.t,o.i*9);}   // 맴도는 점액
     if(s.el)drawStars(s,frame);
     if(s.bm)drawBossUlt(s,true);
     if(s.arena)arenaWall(s,false);
@@ -10051,14 +10117,14 @@ function createRenderer(ctx, atlas, hooks = {}) {
           continue;
         }
         if(b.secondary||b.home){
-          glow15(b.x,b.y,18,V.EL[id].a,.3);FX.shotFx(ctx,id,b.x-ox,b.y-oy,b.vx,b.vy,b.home?.95:.74,s.t,(b.vx*3+b.vy*7)|0);
+          glow15(b.x,b.y,18,V.EL[id].a,.3);FX.shotFx(ctx,id,b.x-ox,b.y-oy,b.vx,b.vy,(b.home?.95:/^(twin|helix|boom|back)$/.test(b.secondary)?.94:.74)*(1+.24*(b.heavy||0)),s.t,(b.vx*3+b.vy*7)|0);
           continue;
         }
         const C=V.EL[id];if(b.fed)orbAt(b.x,b.y,7,C);
         if(b.big||b.returned){
           for(const sg of [-1,1])sw2([[b.x+tx*5-ty*sg*3,b.y+ty*5+tx*sg*3,.2],[b.x-tx*2-ty*sg*6,b.y-ty*2+tx*sg*6,2.2],[b.x-tx*13-ty*sg*7.5,b.y-ty*13+tx*sg*7.5,.08]],C.a,.9);
         }
-        glow15(b.x,b.y,b.big?40:26,C.a,.36);FX.shotFx(ctx,id,b.x-ox,b.y-oy,b.vx,b.vy,b.big?1.42:1.06,s.t,(b.vx*3+b.vy*7)|0);continue;
+        glow15(b.x,b.y,b.big?40:26,C.a,.36);FX.shotFx(ctx,id,b.x-ox,b.y-oy,b.vx,b.vy,(b.big?1.42:1.06)*(1+.24*(b.heavy||0)),s.t,(b.vx*3+b.vy*7)|0);continue;
       }
       if (b.spit) { const [f, r] = (GOO.colors[b.spit] || GOO.colors.red).pal; disc(b.x, b.y, b.r, f, 1, 1); px(b.x - 2, b.y - 2, 12, 2, 1); px(b.x - tx * 7, b.y - ty * 7, f, 2, 2); px(b.x - tx * 10, b.y - ty * 10, r); continue; }   // 뱉은 적
       if (b.goo) {                                                         // 점액탄: 출렁이는 초록 덩어리 + 떨어지는 방울 꼬리
@@ -10494,12 +10560,12 @@ function SYN() {
     const S = {
       click: () => b(380, 620, .07, 1, 0, 0, .16), hover: () => b(pn(66, V) * 0 + 400, 470, .04), tab: () => b(430, 680, .075, 1, 0, 0, .16), open: () => { b(320, 620, .12, 1, 0, 0, .18); b(480, 800, .1, .5, .05); }, close: () => { b(620, 350, .11, 1, 0, 0, .18); b(400, 270, .1, .4, .04); },
       boing: () => { b(185, 420, .26, 1, 0, 11); b(280, 520, .2, .35, .06, 9); }, pick: () => b(480, 800, .07, 1, 0, 0, .16), drop: () => { p(320, 160, .1, .8); b(430, 620, .08, .5, .02); }, locked: () => { p(330, 250, .07, .9); p(280, 200, .09, .9, .1); }, equip: () => { p(300, 150, .07, .5); run([67, 74], .06, .8, "marimba", .3); },
-      near: () => b(430, 560, .06), warp: () => { b(130, 420, .42, .8, 0, 7); n(350, 1400, .5, .55); }, skin: () => run([60, 64, 67, 72], .075, .8, "kalimba", .6),
+      near: () => b(430, 560, .06), warp: () => { b(420, 640, .12, .6); run([72, 79], .11, .8, "kalimba", .9); }, skin: () => run([60, 64, 67, 72], .075, .8, "kalimba", .6),
       buy: () => { run([67, 72], .07, .8, "marimba", .3); u(170, .08, .5); },
       // 원소 기술
-      dash: () => { n(700, 2100, .15, 1.1); p(240, 520, .1, .5); g(900, .08, .4, .03); }, dashEnd: () => { p(300, 150, .07, .8); g(820, .07, .6); }, wave: () => { p(420, 110, .22); n(1700, 420, .24, .9); k(1300, .03, .7); }, hit: () => { p(520 + V * 26, 170, .105); k(1700, .022, 1); g(1050 + V * 60, .08, .8, .004); }, hitSoft: () => { p(640 + V * 44, 330, .05, .9); k(1900, .012, .55); g(1200, .04, .4); },
-      counter: () => { k(2300, .025, .7); run([74, 81], .05, 1, "marimba", .3); run([74, 81], .05, .5, "glass", .6); }, kill: () => { k(1700, .02, .8); b(430 + V * 40, 960 + V * 50, .085, 1); g(1250, .11, .9, .02); p(380, 150, .1, .6); }, killBig: () => { p(360, 78, .34); k(1300, .05, 1); g(860, .26, 1, .01); n(1500, 300, .3, .6, .02); run([60, 67, 72], .055, .55, "marimba", .4); },
-      capture110: () => { b(460, 1050, .13); k(1800, .015, .5); m(79, .6, .05, "glass", .5); }, impact110: () => { p(480, 130, .15); k(1500, .035, 1); g(980, .11, .8); }, powerShot: () => { p(680, 170, .17); k(1600, .035, .9); n(1900, 600, .2, .7); }, shoot: () => { p(820 + V * 46, 360, .075, .9); k(1900, .014, .6); n(1500, 800, .07, .35); }, boom: () => { p(430, 105, .17); k(1400, .035, .9); n(1500, 380, .2, .8); },
+      dash: () => { n(480, 1150, .16, 1); b(260, 430, .1, .35); }, dashEnd: () => { g(620, .05, .6); }, wave: () => { p(420, 110, .22); n(1700, 420, .24, .9); k(1300, .03, .7); }, hit: () => { p(470 + V * 24, 170, .095); k(1500, .02, .9); }, hitSoft: () => { k(1300 + V * 80, .016, .9); g(1150, .035, .5); },
+      counter: () => { k(2300, .025, .7); run([74, 81], .05, 1, "marimba", .3); run([74, 81], .05, .5, "glass", .6); }, kill: () => { b(420 + V * 40, 1050 + V * 60, .09, 1); g(1250, .09, .6, .025); }, killBig: () => { p(360, 78, .34); k(1300, .05, 1); g(860, .26, 1, .01); n(1500, 300, .3, .6, .02); run([60, 67, 72], .055, .55, "marimba", .4); },
+      capture110: () => { b(460, 1050, .13); k(1800, .015, .5); m(79, .6, .05, "glass", .5); }, impact110: () => { p(480, 130, .15); k(1500, .035, 1); g(980, .11, .8); }, powerShot: () => { p(680, 170, .17); k(1600, .035, .9); n(1900, 600, .2, .7); }, shoot: () => { b(900 + V * 50, 620, .055, 1, 0, 0, .12); k(1900, .01, .35); }, boom: () => { p(430, 105, .17); k(1400, .035, .9); n(1500, 380, .2, .8); },
       bomb: () => { b(360, 760, .15, 1, 0, 8); n(700, 1300, .12, .4); }, bombLand: () => { p(400, 88, .24); k(1200, .04, .9); g(900, .22, 1, .01); }, devour: () => { b(760, 260, .11); g(900, .12, .7); b(300, 640, .1, .9, .1); k(1300, .02, .5, .1); }, miniSpawn: () => { b(480, 760, .07); b(640, 980, .08, .8, .06); }, miniDie: () => { b(640, 280, .09); g(1000, .07, .6); }, slam: () => { p(300, 62, .38); k(1000, .06, 1); n(1300, 220, .32, .9); g(600, .2, .6, .02); },
       shock113: () => { p(340, 95, .24); n(1300, 420, .26, .8); }, veil113: () => { n(420, 900, .34, .45); b(300, 420, .16, .5); run([74, 81], .08, .35, "glass", .8); }, veilBreak: () => { k(1700, .03, .8); n(2100, 420, .32, 1); g(980, .24, .8); b(700, 320, .16, .5); }, aura113: () => { n(240, 420, .24, .8); b(150, 210, .18, .4); }, bloom113: () => { b(300, 440, .09); m(76, .35, .03, "kalimba", .5); }, rush113: () => { b(330, 170, .36, 1, 0, 6, .3); n(500, 900, .34, .5); },
       arena132: () => { p(200, 66, .5, .9); n(300, 800, .55, .8); k(900, .06, .5, .1); }, arenaOff132: () => { b(420, 220, .36); n(900, 250, .4, .7); }, wall132: () => { p(420, 210, .08); k(1500, .02, .7); }, wallStun132: () => { p(300, 66, .4); k(1100, .06, 1); g(620, .24, .8, .02); },
@@ -10509,15 +10575,15 @@ function SYN() {
       mine: () => { k(2200, .02, .7); run([79 + V], 0, 1, "marimba", .25); p(520, 260, .06, .7); }, mineBreak: () => { k(1700, .04, 1); g(1150, .18, .9); p(420, 140, .14, .7); run([76, 79, 84], .05, .5, "glass", .7); },
       chestTick: () => { k(1300, .018, .6); m(67 + V * 2, .8, 0, "marimba", .14); }, chestCancel: () => b(300, 180, .13), chestOpen: () => { u(130, .1, .8); n(380, 240, .14, .5); run([60, 67, 72, 76], .065, .62, "kalimba", .8); }, chestLegend: () => { u(98, .2, .8); run([60, 64, 67, 72, 76, 79, 84], .07, .55, "glass", 1.1); run([48, 55, 60], .14, .4, "harp", 1); },
       plantPick: () => { b(260, 520, .07); n(800, 1100, .05, .2, .01); }, plantRare: () => { b(260, 520, .07); run([71, 76, 80, 83], .055, .5, "glass", .8); }, buff: () => run([55, 62, 67, 71], .055, .7, "marimba", .4), relic: () => run([64, 68, 71, 76, 80, 83], .08, .6, "glass", 1.1), heal: () => { run([64, 67, 71, 76], .075, .6, "harp", .9); n(420, 760, .4, .2); },
-      block: () => { k(2000, .025, .8); p(620, 380, .08, .8); run([72, 79], .03, .8, "marimba", .3); }, hurt: () => { p(620, 130, .22, 1.15); k(1250, .06, 1.1); g(900, .2, .9, .01); b(760, 300, .24, .75, .035, 13, .35); }, dead: () => { p(520, 90, .4, 1); k(1100, .07, .8); run([72, 69, 65, 60, 57], .16, .9, "kalimba", .9); g(650, .5, .8, .6); b(480, 150, .55, .8, .6, 6, .3); },
+      block: () => { k(2000, .025, .8); p(620, 380, .08, .8); run([72, 79], .03, .8, "marimba", .3); }, hurt: () => { p(520, 150, .16, 1); k(1100, .04, .8); b(620, 400, .1, .6, .02, 0, .3); b(440, 250, .16, .7, .11, 0, .3); }, dead: () => { p(520, 90, .4, 1); k(1100, .07, .8); run([72, 69, 65, 60, 57], .16, .9, "kalimba", .9); g(650, .5, .8, .6); b(480, 150, .55, .8, .6, 6, .3); },
       split: () => { g(1150, .13, 1); k(1700, .02, .6); run([67, 72, 76], .04, .7, "marimba", .3); }, reform: () => { b(820, 380, .12); b(360, 640, .1, .9, .1); g(900, .1, .5, .1); }, globThrow: () => { b(340, 760, .15, 1, 0, 8); n(700, 1400, .13, .5); }, globLand: () => { p(400, 120, .18, .9); g(820, .2, 1.1); k(1200, .03, .6); }, globLandBig: () => { p(330, 80, .32); g(700, .32, 1.2); k(1100, .05, .8); n(1200, 300, .28, .5); }, globDrop: () => { b(700 + V * 40, 420, .05); },
       dev: () => run([60, 62, 64, 67, 69, 72], .04, .6, "marimba", .3), slotOpen: () => { run([60, 64, 67, 72, 67, 72, 76], .075, .6, "kalimba", .9); }, elite: () => { p(230, 120, .3, .9); b(300, 262, .36, .9, .02, 7, .4); b(284, 246, .38, .8, .3, 7, .4); }, miss: () => { n(1300, 700, .09, 1); }, absorb: () => { g(900, .1, .7); b(420, 860, .11); }, gooOn: () => { g(460, .2, .5); run([55, 62, 67, 71], .06, .6, "kalimba", .6); },
       spit: () => { b(360, 800, .1); g(1000, .08, .7); }, eshoot: () => { b(520, 760, .07, 1); g(900, .07, .6); k(1500, .012, .4); }, warn: () => { m(74, 1, 0, "marimba", .16); m(74, 1, .12, "marimba", .2); m(62, .5, 0, "marimba", .16); }, steal: () => { b(860, 380, .15); n(1500, 700, .15, .5); }, bossWarn: () => { for (let i = 0; i < 3; i++) { p(240, 130, .24, 1, i * .34); m(58, .8, i * .34, "cello", .3); m(65, .5, i * .34, "cello", .3); } }, bossLand: () => { p(260, 52, .55, 1.1); k(900, .08, 1); g(520, .34, .9, .02); n(1100, 180, .45, .8); },
-      clear: () => { run([60, 64, 67, 72, 71, 72, 76], .13, .62, "kalimba", 1); m(48, .5, 0, "harp", 1.2); m(55, .4, .39, "harp", 1.2); m(60, .5, .78, "harp", 1.3); }, step: () => { g(700, .04); }};
+      clear: () => { run([60, 64, 67, 72, 71, 72, 76], .13, .62, "kalimba", 1); m(48, .5, 0, "harp", 1.2); m(55, .4, .39, "harp", 1.2); m(60, .5, .78, "harp", 1.3); }, step: () => { g(520 + V * 40, .035); }};
     const q = /^multi(\d)$/.exec(id); if (q) run([60, 64, 67, 72, 76, 79].slice(0, +q[1] + 1), .05, .7, "marimba", .35); else if (S[id]) S[id](); else return null;
     o = o.slice(0, Math.min(o.length, end)); lp(o, 6800); let c = 0; for (let i = 0; i < o.length; i++) { c += (o[i] - c) * .012; o[i] -= c; }
     // 크기: 휴대폰 스피커로 실제 들리는 대역(350Hz 위)의 가장 큰 40ms를 기준으로 맞춤
-    const lv = /^(step|hover|manaBounce|globDrop)$/.test(id) ? .035 : /^(hitSoft|near|aura113|chestTick|flow125|miss|stone|manaPick|dashEnd)$/.test(id) ? .06 : /^(click|tab|open|close|pick|drop|locked|equip|boing|skin|buy)$/.test(id) ? .065 : /^(shoot|dash|eshoot|bomb|globThrow|spit|miniDie|miniSpawn|vine125|wall132|warn|absorb|mine)$/.test(id) ? .095 : /^(hit|kill|boom|bombLand|impact110|powerShot|counter|block|globLand|wave|devour|split|capture110|veilBreak)$/.test(id) ? .135 : /^hurt$/.test(id) ? .24 : /^(killBig|slam|bossLand|bossWarn|dead|wallStun132|globLandBig|arena132|intro125|elite)$/.test(id) ? .18 : .1;
+    const lv = /^step$/.test(id) ? .006 : /^(hover|manaBounce|globDrop|dashEnd)$/.test(id) ? .014 : /^(dash|warp|near|aura113|flow125|miss)$/.test(id) ? .026 : /^(hitSoft|click|tab|open|close|pick|drop|locked|equip|boing|chestTick|stone|manaPick|eshoot|miniSpawn|miniDie|globThrow|bomb)$/.test(id) ? .032 : /^(shoot|absorb|spit|vine125|wall132|mine)$/.test(id) ? .038 : /^(hit|kill|boom|globLand|devour|wave|split|warn)$/.test(id) ? .058 : /^hurt$/.test(id) ? .115 : /^(killBig|slam|bossLand|bossWarn|dead|wallStun132|globLandBig|arena132|intro125|elite)$/.test(id) ? .085 : .05;
     const w = .04 * SR | 0; const hp = o.slice(), hk = 1 - Math.exp(-TAU * 350 / SR); for (let q = 0; q < 2; q++) { let y = 0; for (let i = 0; i < hp.length; i++) { y += (hp[i] - y) * hk; hp[i] -= y; } } let s = 0, M = 1e-9, pk = 0; for (let i = 0; i < o.length; i++) { s += hp[i] * hp[i]; if (i >= w) s -= hp[i - w] * hp[i - w]; if (s > M) M = s; pk = Math.max(pk, Math.abs(o[i])); }
     const G = Math.min(lv / Math.sqrt(M / w), 1.5 / pk); for (let i = 0; i < o.length; i++) { const v = o[i] * G, a = Math.abs(v); o[i] = a > .55 ? Math.sign(v) * (.55 + .4 * Math.tanh((a - .55) / .4)) : v; } return fade(o, .01);
   }
@@ -10669,7 +10735,7 @@ function configure({ jitter, merge }) { if (jitter != null) mix.jitter = Math.mi
 const UI_IDS = { click: 1, hover: 1, tab: 1, open: 1, close: 1, boing: 1, pick: 1, drop: 1, locked: 1, equip: 1, near: 1, warp: 1, skin: 1, buy: 1 };
 // 맞았을 때와 큰 타격은 음악이 잠깐 비켜 줘서 또렷하게 들림
 const DUCK = { hurt: .38, dead: .3, killBig: .62, bossLand: .55, slam: .7, wallStun132: .6, bossWarn: .6, globLandBig: .75 };
-function duck(k) { const g = bus.duck?.gain, t = now(); if (!g) return; g.cancelScheduledValues(t); g.setTargetAtTime(k, t, .012); g.setTargetAtTime(1, t + .22, .22); }
+function duck(k) { const g = bus.duck?.gain, t = now(); if (!g) return; g.cancelScheduledValues(t); g.setTargetAtTime(k, t, .012); g.setTargetAtTime(1, t + .24, .25); }
 function play(id, arg) {
   if (!ac || conf.mute.sfx) return;
   let rate = 1; if (id === "multi") id = "multi" + Math.max(1, Math.min(5, arg | 0 || 1)); else if (id === "globLand" && arg) id = "globLandBig"; else if ((id === "chestTick" || id === "stone") && arg > 0) rate = Math.min(1.7, arg);
@@ -11269,8 +11335,42 @@ const D = {
  "개발자: 월광 에디션": ["Dev: Moonlight Edition", "開発者: 月光エディション"],
  "월광 에디션 켜짐 · 아공간 주머니 3×3": ["Moonlight Edition on · 3×3 Void Pouch", "月光エディション オン・亜空間ポーチ3×3"],
  "월광 에디션 꺼짐": ["Moonlight Edition off", "月光エディション オフ"],
- "공격·타격·처치 효과음을 또렷하고 힘 있게 다시 만들었어요": ["Rebuilt attack, impact and kill sounds with more punch and clarity", "攻撃・打撃・撃破の音を力強くはっきり作り直した"],
- "맞았을 때 소리가 확실히 들리고, 그 순간 음악이 잠깐 작아져요": ["You can clearly hear getting hit, and the music dips for a moment", "被弾の音がはっきり聞こえ、その瞬間は音楽が少し下がる"],
+ "발사 방식": ["Shot type", "撃ち方"],
+ "쌍둥이 탄": ["Twin Shot", "双子弾"],
+ "점액탄이 나란히 한 발 더 나감": ["Fires one more shot side by side", "粘液弾が並んでもう1発出る"],
+ "연발 탄": ["Rapid Shot", "連発弾"],
+ "쏠 때마다 작은 탄이 한 발씩 더 이어짐": ["Each attack is followed by one more small shot", "撃つたびに小さな弾がもう1発続く"],
+ "앞뒤 쏘기": ["Front & Back", "前後撃ち"],
+ "뒤로도 한 발. 두 번째는 양옆까지, 세 번째는 더 강하게": ["Also fires backward. Level 2 adds both sides, level 3 hits harder", "後ろにも1発。2段階で左右も、3段階でさらに強く"],
+ "맴도는 점액": ["Orbiting Goo", "回る粘液"],
+ "점액탄 두 발이 몸 주위를 돌며 공격(단계마다 +1발)": ["Two shots circle you and attack (+1 per level)", "粘液弾2発が体の周りを回って攻撃(段階ごとに+1発)"],
+ "꼬임 탄": ["Helix Shot", "ねじれ弾"],
+ "서로 꼬이며 날아가는 관통탄 두 발 추가": ["Adds two piercing shots that weave around each other", "ねじれながら飛ぶ貫通弾を2発追加"],
+ "돌아오는 탄": ["Boomerang Shot", "戻る弾"],
+ "점액탄이 되돌아오며 한 번 더 공격": ["Your shot comes back and hits again", "粘液弾が戻りながらもう一度攻撃"],
+ "왕방울 탄": ["Heavy Shot", "大玉弾"],
+ "점액탄이 커지고 한 명 더 관통, 위력 +12%": ["Bigger shot, pierces one more enemy, +12% power", "粘液弾が大きくなり1体多く貫通、威力+12%"],
+ "사방 뿌리기": ["Spray", "全方位撒き"],
+ "다섯 번째 공격마다 여덟 방향으로 발사(단계마다 더 자주)": ["Every fifth attack fires in eight directions (more often per level)", "5回目の攻撃ごとに8方向へ発射(段階ごとに頻度増)"],
+ "하급 마석": ["Lesser Core", "下級魔石"],
+ "중급 마석": ["Greater Core", "中級魔石"],
+ "상급 마석": ["Grand Core", "上級魔石"],
+ "작은 몬스터의 핵. 아직 미지근하다": ["The core of a small monster. Still lukewarm", "小さな魔物の核。まだぬるい"],
+ "정예 몬스터의 핵. 손끝이 찌릿하다": ["The core of an elite. It tingles", "精鋭の核。指先がしびれる"],
+ "두목의 핵. 안에서 마력이 소용돌이친다": ["A chief's core. Mana swirls inside", "頭目の核。中で魔力が渦巻く"],
+ "고대 유적": ["Ancient Ruins", "古代遺跡"],
+ "왕국보다 오래된 돌과 룬": ["Stone and runes older than the kingdom", "王国より古い石とルーン"],
+ "기사단 요새": ["Knights' Fortress", "騎士団の要塞"],
+ "무기와 보급품이 남은 성벽 안": ["Weapons and supplies left within the walls", "武器と物資が残る城壁の中"],
+ "두목이 잠긴 상자를 지키는 곳": ["Where the chief guards a locked chest", "頭目が鍵付きの箱を守る場所"],
+ "왕립 서고": ["Royal Archive", "王立書庫"],
+ "마도서와 폐지가 쌓인 책의 무덤": ["A tomb of spellbooks and old paper", "魔導書と古紙が積もる本の墓"],
+ "피난민이 두고 간 천막과 수레": ["Tents and carts left by refugees", "避難民が残した天幕と荷車"],
+ "거목 숲": ["Giantwood", "巨木の森"],
+ "쓰러진 고목과 산딸기, 벌집": ["Fallen trees, berries and hives", "倒れた古木、野いちご、蜂の巣"],
+ "맞아서 탈출이 끊겼어요": ["You were hit. Escape interrupted", "攻撃を受けて脱出が中断した"],
+ "점액탄 발사 방식 카드 8종: 쌍둥이, 연발, 앞뒤, 맴도는, 꼬임, 돌아오는, 왕방울, 사방 뿌리기": ["Eight shot-type cards: twin, rapid, front and back, orbit, helix, boomerang, heavy and spray", "撃ち方カード8種: 双子、連発、前後、周回、ねじれ、戻り、大玉、全方位"],
+ "효과음을 전체적으로 줄이고, 소리마다 확실히 구분되게 바꿨어요": ["Sound effects are quieter overall and easier to tell apart", "効果音を全体的に小さくし、聞き分けやすくした"],
  "프로토슬라임": ["ProtoSlime", "プロトスライム"],
  "검과 마법의 왕국이 무너졌다. 원소를 삼키고 고대 보스 셋을 물리쳐라.": ["The kingdom of sword and magic has fallen, and elemental beasts thrive. Swallow the elements and defeat three ancient bosses.", "剣と魔法の王国が滅びた。元素を飲み込み、三体の古代ボスを倒せ。"],
  "프로토슬라임 1.39를 달밤 그림으로 다시 그린 외전이에요": ["ProtoSlime 1.39, redrawn as a moonlit side story", "プロトスライム1.39を月夜の絵で描き直した外伝です"],
@@ -13544,7 +13644,7 @@ function drawCards() {
   $("cardTitle").textContent = s.offer.boss ? "보스 보상! 전설 카드" : "강화 카드!";
   $("cardDim").querySelector(".sub").textContent = s.offer.boss ? "전설 1장 확정 · 한 장을 골라요" : (s.el&&CFG.manualUpgrades?"한 장을 골라요":"마음에 드는 한 장을 골라요");
   $("cards").innerHTML = s.offer.map((c, i) => {
-    const R = CARDS.rarity[c.rarity] || CARDS.rarity.common, tag = c.kind==="build"?tr("공격 전환"):c.kind === "skill" ? "기술" : c.kind === "goo" ? "웅덩이" : c.syn ? "시너지" : "패시브";
+    const R = CARDS.rarity[c.rarity] || CARDS.rarity.common, tag = c.shot?tr("발사 방식"):c.kind==="build"?tr("공격 전환"):c.kind === "skill" ? "기술" : c.kind === "goo" ? "웅덩이" : c.syn ? "시너지" : "패시브";
     return slotHtml(`<button class="jelly px ${R.fr} card ${c.rarity}" data-card="${i}"><span class="rar">${AB[c.rarity]?`<img class="rarity-art" src="${AB[c.rarity]}" alt="">`:""}${R.name} · ${tag}</span><span class="ci round white"><img src="${s.el?cardIco113(c):(CFG.rebootUi&&AB[(({magnet:"magnet",gulp:"charge",deepGulp:"charge",gooShield:"defense",tough:"defense",golden:"recovery",undying:"recovery"})[c.id])])||ICO[c.icon] || ICO.icoAtk}" alt=""></span><b>${CFG.live97.evolution&&s.bossKills>0&&c.kind==="build"?"★ ":""}${tr(c.name)}</b><small>${tr(c.desc)}${c.kind==="build"&&c.syn?" · "+tr(c.combo)+(c.bonus96?" + "+tr(c.bonus96):""):""}</small>${c.syn ? `<span class="syn">시너지</span>` : ""}${rec.includes(i) ? `<span class="rec">추천</span>` : ""}<kbd>${i + 1}</kbd></button>`);
   }).join("");
   wireSlots($("cards"), i => choose(i));                             // (0.8) 카드 누름 = 고르기만 · 아래 '선택' 버튼 = 확정
@@ -13553,7 +13653,7 @@ function drawCards() {
 // (1.13) 카드 그림: 기술 카드는 그 기술·분기 아이콘, 패시브는 효과 아이콘(전부 같은 원소 그림이라 구분이 안 되던 것)
 const cardPic = {};   // (1.29) 카드 전용 그림(24×24를 2배로)
 function cardIcon(id) {
-  const f = CARD_ICONS[id]; if (!f) return null;
+  const f = CARD_ICONS[id]; if (!f) return V.has("card:" + id) ? cardPic[id] ??= V.vecURL("card:" + id, 24, 24) : null;
   const P = f._p ||= f.pal.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
   return cardPic[id] ??= V.vecURL("card:" + id, 24, 24, (x, y) => { const n = parseInt(f.px[y * 24 + x], 16); return n ? P[n - 1] : null; }, 6);
 }
@@ -14324,6 +14424,7 @@ function handle(e) {
     case "raidTake": if (raidTook !== s.t) sfx.play("plantPick"); raidTook = s.t; kick(BAG, .2); break;
     case "raidFull": sfx.play("locked"); kick(BAG, .4); tip("raid2", tr("가방에 더 값싼 고물이 없어서 바꿀 수 없어요"), 2); break;
     case "raidEmpty": if (e.mine) toast("잃어버린 가방을 되찾았어요!"); break;
+    case "burst22": sfx.play("shoot"); break;
     case "raidZone": sfx.play("combo125"); banner(tr(RAID.places[e.k].name), tr(RAID.places[e.k].desc)); break;
     case "raidCut": sfx.play("chestCancel"); toast("맞아서 탈출이 끊겼어요"); break;
     case "raidKey": sfx.play("slotOpen"); toast("열쇠로 상자를 열었어요"); break;
