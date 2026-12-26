@@ -1290,7 +1290,7 @@ const COMBAT_FEEL={
   turn:2.25, brake:960, chainWindow:1.65, chainCount:3, dashRefund:.35, chainLock:3,
   normalStage:[83,96,110], bossHealth:[1680,2800,4280], opening:1.32, bossRecovery:.78, heartRate:[.5,.32,.5], clearHeal:1, counterWindow:.22, counterInv:.42, hurtInv:.92
 };
-const UPDATE = {ver:"0.1",label:"베타",notes:["게임 이름이 문라이트가 됐어요. 버전은 베타 0.1부터 새로 세요","로비 음악이 새로워졌어요. 달빛, 녹턴, 월광, 캐논 같은 클래식에서 영감을 받아 쓴 8곡","구역과 보스 음악 13곡 추가, 기존 곡은 악기 소리와 편곡을 새로 다듬었어요","효과음을 모두 새로 만들었어요. 공격, 피격, 줍기, 성장 소리가 또렷하게 구분돼요","자동 플레이가 폐쇄구역 파밍을 할 줄 알아요. 뒤지고, 챙기고, 때맞춰 빠져나와요","폐쇄구역 몬스터에게 성격이 생겼어요. 먼저 덤비지 않지만 근처를 뒤지면 화내고, 종류마다 싫어하는 행동이 달라요","슬라임과 같은 원소의 몬스터는 먼저 덤비지 않아요"] };
+const UPDATE = {ver:"1.0",label:"베타",notes:["지금까지의 업데이트를 하나로 모은 첫 정식 베타예요. 게임 이름은 문라이트","폐쇄구역: 판마다 바뀌는 지도에서 고물을 뒤지고, 달빛 고리로 빠져나와요","고물 48종과 저마다의 이야기, 수집 세트 6개, 물건 모양대로 담는 가방과 아공간 주머니","경매장: 가상 유저들과 물건을 사고팔아요. 최저가 등록도 한 번에","몬스터 성격: 먼저 덤비지 않지만 근처를 뒤지면 화내요. 같은 원소는 너그러워요","클래식에서 영감을 받은 로비 음악 8곡, 구역과 보스 음악 13곡, 새 효과음","점액탄 발사 방식 카드 8종, 새 보스 그림과 스킬 효과, 120프레임"] };
 // 치장(모자): only = 장착 가능한 스킨. Unity: CosmeticDef
 // mana = 상인 가격(마나석) · only 없으면 모든 스킨. shop:false = 상점에 안 나옴(명예 보상 등)
 const CLEAR_PRIZES=[
@@ -12183,13 +12183,13 @@ const D = {
  "졸졸 따라오다가 돌진이나 뒤지기에 놀라요": ["Follows you around, but dashing or searching scares it", "ついて回るが、ダッシュや物あさりに驚く"],
  "깜짝 놀랐어요": ["Got a scare", "びっくりした"],
  "문라이트": ["Moonlight", "ムーンライト"],
- "게임 이름이 문라이트가 됐어요. 버전은 베타 0.1부터 새로 세요": ["The game is now called Moonlight, and versions restart from Beta 0.1", "ゲーム名が「ムーンライト」に。バージョンはベータ0.1から数え直し"],
- "로비 음악이 새로워졌어요. 달빛, 녹턴, 월광, 캐논 같은 클래식에서 영감을 받아 쓴 8곡": ["New lobby music: 8 pieces inspired by classics like Clair de Lune, the Nocturnes, Moonlight and the Canon", "ロビー音楽を一新。月の光、ノクターン、月光、カノンなどの名曲に着想を得た8曲"],
- "구역과 보스 음악 13곡 추가, 기존 곡은 악기 소리와 편곡을 새로 다듬었어요": ["13 new zone and boss tracks, and richer instruments for the older ones", "エリアとボスの曲を13曲追加、既存曲は楽器と編曲を作り直し"],
- "효과음을 모두 새로 만들었어요. 공격, 피격, 줍기, 성장 소리가 또렷하게 구분돼요": ["Every sound effect remade, so attacks, hits, pickups and level-ups are easy to tell apart", "効果音をすべて作り直し。攻撃・被弾・拾う・成長の音がはっきり区別できる"],
- "자동 플레이가 폐쇄구역 파밍을 할 줄 알아요. 뒤지고, 챙기고, 때맞춰 빠져나와요": ["Auto-play now understands the Sealed Zone: it searches, packs and escapes in time", "自動プレイが閉鎖区域に対応。探して、詰めて、時間内に脱出する"],
- "폐쇄구역 몬스터에게 성격이 생겼어요. 먼저 덤비지 않지만 근처를 뒤지면 화내고, 종류마다 싫어하는 행동이 달라요": ["Sealed Zone monsters now have tempers. They stay calm until you search nearby, and each kind dislikes something different", "閉鎖区域のモンスターに性格がついた。近くを探すまではおとなしく、種類ごとに嫌いな行動が違う"],
- "슬라임과 같은 원소의 몬스터는 먼저 덤비지 않아요": ["Monsters of your own element never strike first", "スライムと同じ元素のモンスターは先に襲ってこない"],
+ "지금까지의 업데이트를 하나로 모은 첫 정식 베타예요. 게임 이름은 문라이트": ["The first full beta, gathering every update so far. The game is now called Moonlight", "これまでの更新をまとめた最初の正式ベータ。ゲーム名は「ムーンライト」"],
+ "폐쇄구역: 판마다 바뀌는 지도에서 고물을 뒤지고, 달빛 고리로 빠져나와요": ["Sealed Zone: search a map that changes every run, then escape through a moon ring", "閉鎖区域：毎回変わる地図で古物を探し、月の輪から脱出"],
+ "고물 48종과 저마다의 이야기, 수집 세트 6개, 물건 모양대로 담는 가방과 아공간 주머니": ["48 pieces of junk with their own stories, 6 sets, and a shape-based bag with a pocket dimension", "物語つきの古物48種、収集セット6つ、形どおりに詰めるカバンと亜空間ポーチ"],
+ "경매장: 가상 유저들과 물건을 사고팔아요. 최저가 등록도 한 번에": ["Auction: trade with virtual players and list at the lowest price in one tap", "競売所：仮想ユーザーと売買、最安値の出品もワンタップ"],
+ "몬스터 성격: 먼저 덤비지 않지만 근처를 뒤지면 화내요. 같은 원소는 너그러워요": ["Monster tempers: calm until you search nearby, and kinder to their own element", "モンスターの性格：近くを探すまではおとなしく、同じ元素には優しい"],
+ "클래식에서 영감을 받은 로비 음악 8곡, 구역과 보스 음악 13곡, 새 효과음": ["8 lobby pieces inspired by the classics, 13 zone and boss tracks, and all-new sound effects", "名曲に着想を得たロビー音楽8曲、エリアとボスの曲13曲、新しい効果音"],
+ "점액탄 발사 방식 카드 8종, 새 보스 그림과 스킬 효과, 120프레임": ["8 shot-pattern cards, new boss art and skill effects, and 120 fps", "粘液弾の撃ち方カード8種、新しいボスの絵とスキル効果、120フレーム"],
  "프로토슬라임": ["ProtoSlime", "プロトスライム"],
  "검과 마법의 왕국이 무너졌다. 원소를 삼키고 고대 보스 셋을 물리쳐라.": ["The kingdom of sword and magic has fallen, and elemental beasts thrive. Swallow the elements and defeat three ancient bosses.", "剣と魔法の王国が滅びた。元素を飲み込み、三体の古代ボスを倒せ。"],
  "프로토슬라임 1.39를 달밤 그림으로 다시 그린 외전이에요": ["ProtoSlime 1.39, redrawn as a moonlit side story", "プロトスライム1.39を月夜の絵で描き直した外伝です"],
