@@ -1268,7 +1268,7 @@ const COMBAT_FEEL={
   turn:2.25, brake:960, chainWindow:1.65, chainCount:3, dashRefund:.35, chainLock:3,
   normalStage:[83,96,110], bossHealth:[1680,2800,4280], opening:1.32, bossRecovery:.78, heartRate:[.5,.32,.5], clearHeal:1, counterWindow:.22, counterInv:.42, hurtInv:.92
 };
-const UPDATE = {ver:"2.0",label:"달밤 외전",notes:["배경음악을 구역마다 5곡 이상으로 전부 새로 만들었어요. 효과음도 부드럽게 다시 만들었어요","물건마다 가방에서 차지하는 모양이 생겼어요. 돌려서 끼워 넣을 수 있고, 가방도 넓어졌어요","비밀 주머니가 2×2 아공간 주머니로 바뀌었어요","폐쇄구역이 고대 유적, 기사단 요새, 마탑, 왕립 서고, 야영지, 거목 숲으로 새로 바뀌었어요","몬스터가 하급·중급·상급 마석을 떨어뜨려요. 고물상이 비싸게 사 가요","적 투사체와 물의 장막 같은 기술 효과, 고물상 화면을 새로 그렸어요","열쇠가 아공간 주머니에 있어도 쓰이고, 탈출하다 맞으면 처음부터 다시예요"] };
+const UPDATE = {ver:"2.1",label:"달밤 외전",notes:["공격·타격·처치 효과음을 또렷하고 힘 있게 다시 만들었어요","맞았을 때 소리가 확실히 들리고, 그 순간 음악이 잠깐 작아져요"] };
 // 치장(모자): only = 장착 가능한 스킨. Unity: CosmeticDef
 // mana = 상인 가격(마나석) · only 없으면 모든 스킨. shop:false = 상점에 안 나옴(명예 보상 등)
 const CLEAR_PRIZES=[
@@ -10487,37 +10487,39 @@ function SYN() {
     const n = (f0, f1, t, a = 1, at = 0, q = 1.6) => { const z = buf(t * 1.1); let lo = 0, bp = 0; f0 *= J; f1 *= J; const G = 1 / q; for (let i = 0; i < z.length; i++) { const s = i / z.length, f = f0 * (f1 / f0) ** s, k = 2 * Math.sin(Math.PI * Math.min(.22, f / SR)), x = R() * 2 - 1, hi = x - lo - G * bp; bp += k * hi; lo += k * bp; z[i] = bp * Math.sin(Math.PI * Math.min(1, s * 1.02) ** .55) ** 1.3 * (1 - s * .4); } add(fade(z), at, a); };
     const g = (f, t, a = 1, at = 0) => { const z = buf(t * 1.1); let lo = 0, bp = 0; const w = r(17, 27), ph = r(0, 6); for (let i = 0; i < z.length; i++) { const s = i / SR, v = s / t, F = f * J * (1.5 - v * .8) * (1 + .42 * Math.sin(TAU * w * s + ph)), k = 2 * Math.sin(Math.PI * Math.min(.2, F / SR)), hi = (R() * 2 - 1) - lo - .32 * bp; bp += k * hi; lo += k * bp; z[i] = bp * Math.min(1, s / .008) * Math.exp(-v * 3.6); } add(fade(z), at, a * .5); };
     const m = (x, a = 1, at = 0, ins = "kalimba", cut = .7) => { const z = I[ins](hz(x), .4, R).slice(0, cut * SR | 0); add(fade(z, cut * .5), at, a); };
+    // (2.1) 타격: p = 묵직하게 꺼지는 몸통(배음을 얹어 작은 스피커에서도 들림), k = 닿는 순간의 짧은 '탁'
+    const p = (f0, f1, t, a = 1, at = 0, dr = 2.4) => { const z = buf(t * 1.3); let q = 0; f0 *= J; f1 *= J; for (let i = 0; i < z.length; i++) { const s = i / SR; q += TAU * (f1 + (f0 - f1) * Math.exp(-s / t * 5.5)) / SR; const e = Math.min(1, s / .0018) * Math.exp(-s / t * 3.6); z[i] = Math.tanh((Math.sin(q) + .28 * Math.sin(q * 2 + .4)) * dr * (.35 + .65 * e)) * e; } add(fade(z), at, a * .8); };
+    const k = (f, t, a = 1, at = 0) => { const z = buf(t * 4); let lo = 0, bp = 0; const c = 2 * Math.sin(Math.PI * Math.min(.2, f * J / SR)); for (let i = 0; i < z.length; i++) { const s = i / SR, x = R() * 2 - 1, hi = x - lo - .9 * bp; bp += c * hi; lo += c * bp; z[i] = bp * Math.min(1, s / .0012) * Math.exp(-s / t * 2.6); } add(fade(z), at, a * .8); };
     const run = (L, d, a = 1, ins, cut) => L.forEach((x, i) => m(x, a * (1 - i * .03), i * d * r(.94, 1.06), ins, cut)), P5 = [0, 2, 4, 7, 9], pn = (base, i) => base + P5[((i % 5) + 5) % 5] + 12 * Math.floor(i / 5), V = vi;
     const S = {
-      click: () => b(250, 400, .075), hover: () => b(pn(66, V) * 0 + 400, 470, .04), tab: () => b(290, 450, .08), open: () => { b(210, 400, .13); b(315, 520, .11, .5, .05); }, close: () => { b(400, 235, .12); b(260, 180, .1, .4, .04); },
-      boing: () => { b(185, 420, .26, 1, 0, 11); b(280, 520, .2, .35, .06, 9); }, pick: () => b(320, 520, .07), drop: () => { u(165, .11); b(290, 400, .09, .35, .02); }, locked: () => { u(196, .08, 1); u(165, .1, .9, .1); }, equip: () => { u(150, .08, .5); run([62, 69], .06, .8, "marimba", .3); },
+      click: () => b(380, 620, .07, 1, 0, 0, .16), hover: () => b(pn(66, V) * 0 + 400, 470, .04), tab: () => b(430, 680, .075, 1, 0, 0, .16), open: () => { b(320, 620, .12, 1, 0, 0, .18); b(480, 800, .1, .5, .05); }, close: () => { b(620, 350, .11, 1, 0, 0, .18); b(400, 270, .1, .4, .04); },
+      boing: () => { b(185, 420, .26, 1, 0, 11); b(280, 520, .2, .35, .06, 9); }, pick: () => b(480, 800, .07, 1, 0, 0, .16), drop: () => { p(320, 160, .1, .8); b(430, 620, .08, .5, .02); }, locked: () => { p(330, 250, .07, .9); p(280, 200, .09, .9, .1); }, equip: () => { p(300, 150, .07, .5); run([67, 74], .06, .8, "marimba", .3); },
       near: () => b(430, 560, .06), warp: () => { b(130, 420, .42, .8, 0, 7); n(350, 1400, .5, .55); }, skin: () => run([60, 64, 67, 72], .075, .8, "kalimba", .6),
       buy: () => { run([67, 72], .07, .8, "marimba", .3); u(170, .08, .5); },
       // 원소 기술
-      dash: () => { n(700, 260, .17, .8); b(190, 330, .1, .55); }, dashEnd: () => { u(130, .07); g(420, .06, .35); }, wave: () => { u(105, .2); n(520, 160, .22, .6); }, hit: () => { u(170, .07); g(620, .06, .6); }, hitSoft: () => b(pn(60, V + 1) * 4.6 + r(-8, 8), pn(60, V) * 3.2, .045, 1, 0, 0, .05),
-      counter: () => { n(900, 500, .1, .35); run([69, 76], .055, .8, "glass", .5); }, kill: () => { b(300 + V * 28, 520 + V * 30, .07); g(700, .05, .35); }, killBig: () => { u(92, .28); g(480, .2, .8, .01); run([55, 62, 67], .06, .42, "marimba", .35); },
-      capture110: () => { b(300, 620, .14, .8); m(72, .4, .06, "glass", .5); }, impact110: () => { u(150, .1); g(560, .07, .55); }, powerShot: () => { b(330, 130, .13); n(620, 240, .12, .4); }, shoot: () => b(430 + V * 22, 250 + V * 10, .065, 1, 0, 0, .06), boom: () => { u(135, .1, .8); n(600, 200, .12, .5); },
-      bomb: () => b(220, 420, .15, 1, 0, 8), bombLand: () => { u(110, .17); g(420, .14, .8); }, devour: () => { b(420, 150, .11); b(170, 330, .09, .8, .09); }, miniSpawn: () => { b(320, 480, .07); b(430, 620, .07, .7, .06); }, miniDie: () => b(360, 170, .09), slam: () => { u(74, .3); n(320, 110, .24, .5); },
-      shock113: () => { u(110, .2); b(220, 170, .16, .4, .02); }, veil113: () => { n(420, 900, .34, .45); b(300, 420, .16, .5); run([74, 81], .08, .35, "glass", .8); }, veilBreak: () => { n(1100, 300, .32, .8); g(560, .2, .6); b(420, 210, .16, .5); }, aura113: () => { n(240, 420, .24, .8); b(150, 210, .18, .4); }, bloom113: () => { b(300, 440, .09); m(76, .35, .03, "kalimba", .5); }, rush113: () => b(165, 88, .34, 1, 0, 5),
-      arena132: () => { u(62, .5); n(170, 300, .55, .6); b(82, 124, .5, .5); }, arenaOff132: () => { b(190, 118, .4); n(320, 130, .4, .4); }, wall132: () => u(200, .08), wallStun132: () => { u(66, .36); g(260, .2, .7); u(130, .16, .5, .05); },
-      vent125: () => { n(180, 460, .3, .9); u(96, .2, .6); }, flow125: () => { n(360, 620, .5, .8); b(240, 330, .3, .3, .05, 5); }, vine125: () => { b(360, 240, .07); g(480, .06, .6, .04); }, combo125: () => run([64, 67, 71, 76], .085, .7, "kalimba", .8), intro125: () => { u(58, .55); b(98, 82, .5, .6, .02, 3); m(43, .5, .2, "cello", 1.1); },
+      dash: () => { n(700, 2100, .15, 1.1); p(240, 520, .1, .5); g(900, .08, .4, .03); }, dashEnd: () => { p(300, 150, .07, .8); g(820, .07, .6); }, wave: () => { p(420, 110, .22); n(1700, 420, .24, .9); k(1300, .03, .7); }, hit: () => { p(520 + V * 26, 170, .105); k(1700, .022, 1); g(1050 + V * 60, .08, .8, .004); }, hitSoft: () => { p(640 + V * 44, 330, .05, .9); k(1900, .012, .55); g(1200, .04, .4); },
+      counter: () => { k(2300, .025, .7); run([74, 81], .05, 1, "marimba", .3); run([74, 81], .05, .5, "glass", .6); }, kill: () => { k(1700, .02, .8); b(430 + V * 40, 960 + V * 50, .085, 1); g(1250, .11, .9, .02); p(380, 150, .1, .6); }, killBig: () => { p(360, 78, .34); k(1300, .05, 1); g(860, .26, 1, .01); n(1500, 300, .3, .6, .02); run([60, 67, 72], .055, .55, "marimba", .4); },
+      capture110: () => { b(460, 1050, .13); k(1800, .015, .5); m(79, .6, .05, "glass", .5); }, impact110: () => { p(480, 130, .15); k(1500, .035, 1); g(980, .11, .8); }, powerShot: () => { p(680, 170, .17); k(1600, .035, .9); n(1900, 600, .2, .7); }, shoot: () => { p(820 + V * 46, 360, .075, .9); k(1900, .014, .6); n(1500, 800, .07, .35); }, boom: () => { p(430, 105, .17); k(1400, .035, .9); n(1500, 380, .2, .8); },
+      bomb: () => { b(360, 760, .15, 1, 0, 8); n(700, 1300, .12, .4); }, bombLand: () => { p(400, 88, .24); k(1200, .04, .9); g(900, .22, 1, .01); }, devour: () => { b(760, 260, .11); g(900, .12, .7); b(300, 640, .1, .9, .1); k(1300, .02, .5, .1); }, miniSpawn: () => { b(480, 760, .07); b(640, 980, .08, .8, .06); }, miniDie: () => { b(640, 280, .09); g(1000, .07, .6); }, slam: () => { p(300, 62, .38); k(1000, .06, 1); n(1300, 220, .32, .9); g(600, .2, .6, .02); },
+      shock113: () => { p(340, 95, .24); n(1300, 420, .26, .8); }, veil113: () => { n(420, 900, .34, .45); b(300, 420, .16, .5); run([74, 81], .08, .35, "glass", .8); }, veilBreak: () => { k(1700, .03, .8); n(2100, 420, .32, 1); g(980, .24, .8); b(700, 320, .16, .5); }, aura113: () => { n(240, 420, .24, .8); b(150, 210, .18, .4); }, bloom113: () => { b(300, 440, .09); m(76, .35, .03, "kalimba", .5); }, rush113: () => { b(330, 170, .36, 1, 0, 6, .3); n(500, 900, .34, .5); },
+      arena132: () => { p(200, 66, .5, .9); n(300, 800, .55, .8); k(900, .06, .5, .1); }, arenaOff132: () => { b(420, 220, .36); n(900, 250, .4, .7); }, wall132: () => { p(420, 210, .08); k(1500, .02, .7); }, wallStun132: () => { p(300, 66, .4); k(1100, .06, 1); g(620, .24, .8, .02); },
+      vent125: () => { n(420, 1300, .3, 1); p(240, 110, .2, .7); }, flow125: () => { n(360, 620, .5, .8); b(240, 330, .3, .3, .05, 5); }, vine125: () => { b(620, 380, .07); g(950, .08, .8, .03); }, combo125: () => run([64, 67, 71, 76], .085, .7, "kalimba", .8), intro125: () => { p(220, 64, .55); b(220, 180, .5, .7, .02, 3, .4); m(55, .7, .2, "cello", 1.1); m(43, .5, .2, "cello", 1.1); },
       perfect: () => { n(900, 420, .16, .3); run([69, 73, 76], .05, .6, "glass", .8); }, comboMark: () => run([60, 64, 67, 72, 76], .05, .7, "marimba", .4), upgrade: () => run([60, 64, 67, 72, 79], .06, .7, "kalimba", .8), atkUp: () => run([57, 64, 69], .05, .7, "marimba", .35),
       stone: () => run([pn(72, V), pn(72, V + 2)], .05, .7, "kalimba", .45), manaPick: () => run([pn(74, V), pn(74, V + 2), pn(74, V + 4)], .045, .6, "glass", .7), manaBounce: () => m(pn(81, V), .7, 0, "kalimba", .16),
-      mine: () => { u(210, .05, .8); m(pn(67, V), .6, 0, "marimba", .2); n(700, 420, .05, .5); }, mineBreak: () => { u(120, .14); g(520, .16, .8); run([72, 76, 79], .05, .4, "glass", .7); },
-      chestTick: () => { u(185, .05); m(55 + V * 2, .4, 0, "marimba", .12); }, chestCancel: () => b(300, 180, .13), chestOpen: () => { u(130, .1, .8); n(380, 240, .14, .5); run([60, 67, 72, 76], .065, .62, "kalimba", .8); }, chestLegend: () => { u(98, .2, .8); run([60, 64, 67, 72, 76, 79, 84], .07, .55, "glass", 1.1); run([48, 55, 60], .14, .4, "harp", 1); },
+      mine: () => { k(2200, .02, .7); run([79 + V], 0, 1, "marimba", .25); p(520, 260, .06, .7); }, mineBreak: () => { k(1700, .04, 1); g(1150, .18, .9); p(420, 140, .14, .7); run([76, 79, 84], .05, .5, "glass", .7); },
+      chestTick: () => { k(1300, .018, .6); m(67 + V * 2, .8, 0, "marimba", .14); }, chestCancel: () => b(300, 180, .13), chestOpen: () => { u(130, .1, .8); n(380, 240, .14, .5); run([60, 67, 72, 76], .065, .62, "kalimba", .8); }, chestLegend: () => { u(98, .2, .8); run([60, 64, 67, 72, 76, 79, 84], .07, .55, "glass", 1.1); run([48, 55, 60], .14, .4, "harp", 1); },
       plantPick: () => { b(260, 520, .07); n(800, 1100, .05, .2, .01); }, plantRare: () => { b(260, 520, .07); run([71, 76, 80, 83], .055, .5, "glass", .8); }, buff: () => run([55, 62, 67, 71], .055, .7, "marimba", .4), relic: () => run([64, 68, 71, 76, 80, 83], .08, .6, "glass", 1.1), heal: () => { run([64, 67, 71, 76], .075, .6, "harp", .9); n(420, 760, .4, .2); },
-      block: () => { u(230, .07, .8); m(66, .45, 0, "marimba", .2); }, hurt: () => { b(260, 120, .19, 1, 0, 13); u(105, .16, .9); g(420, .12, .5); }, dead: () => { run([64, 60, 57, 52, 48], .17, .7, "kalimba", .9); g(300, .5, .7, .5); b(220, 82, .5, .7, .5, 6); },
-      split: () => { g(620, .12, .8); run([62, 67, 71], .04, .5, "marimba", .3); }, reform: () => { b(420, 210, .13); b(190, 320, .1, .8, .11); }, globThrow: () => { b(180, 400, .16, 1, 0, 8); n(360, 620, .1, .3); }, globLand: () => { u(120, .2); g(380, .2, .9); b(230, 330, .12, .3, .05); }, globLandBig: () => { u(82, .32); g(300, .32, 1); b(180, 280, .16, .3, .07); }, globDrop: () => b(420 + V * 30, 230, .05),
-      dev: () => run([60, 62, 64, 67, 69, 72], .04, .6, "marimba", .3), slotOpen: () => { run([60, 64, 67, 72, 67, 72, 76], .075, .6, "kalimba", .9); }, elite: () => { u(82, .3); b(116, 104, .34, .8, .02, 6); b(110, 98, .36, .7, .3, 6); }, miss: () => n(420, 300, .07, 1), absorb: () => { g(520, .1, .6); b(260, 480, .11); }, gooOn: () => { g(460, .2, .5); run([55, 62, 67, 71], .06, .6, "kalimba", .6); },
-      spit: () => { b(190, 400, .1); g(560, .07, .5); }, eshoot: () => { b(230, 360, .08, 1, 0, 0, .06); g(420, .05, .3); }, warn: () => { m(62, 1, 0, "marimba", .16); m(62, .85, .13, "marimba", .2); }, steal: () => { b(420, 200, .16); n(620, 300, .14, .35); }, bossWarn: () => { for (let i = 0; i < 3; i++) { u(78, .26, 1, i * .34); m(46, .4, i * .34, "cello", .3); } }, bossLand: () => { u(56, .55); g(220, .34, .8); n(260, 90, .4, .5); },
-      clear: () => { run([60, 64, 67, 72, 71, 72, 76], .13, .62, "kalimba", 1); m(48, .5, 0, "harp", 1.2); m(55, .4, .39, "harp", 1.2); m(60, .5, .78, "harp", 1.3); }, step: () => g(330, .04)
-    };
+      block: () => { k(2000, .025, .8); p(620, 380, .08, .8); run([72, 79], .03, .8, "marimba", .3); }, hurt: () => { p(620, 130, .22, 1.15); k(1250, .06, 1.1); g(900, .2, .9, .01); b(760, 300, .24, .75, .035, 13, .35); }, dead: () => { p(520, 90, .4, 1); k(1100, .07, .8); run([72, 69, 65, 60, 57], .16, .9, "kalimba", .9); g(650, .5, .8, .6); b(480, 150, .55, .8, .6, 6, .3); },
+      split: () => { g(1150, .13, 1); k(1700, .02, .6); run([67, 72, 76], .04, .7, "marimba", .3); }, reform: () => { b(820, 380, .12); b(360, 640, .1, .9, .1); g(900, .1, .5, .1); }, globThrow: () => { b(340, 760, .15, 1, 0, 8); n(700, 1400, .13, .5); }, globLand: () => { p(400, 120, .18, .9); g(820, .2, 1.1); k(1200, .03, .6); }, globLandBig: () => { p(330, 80, .32); g(700, .32, 1.2); k(1100, .05, .8); n(1200, 300, .28, .5); }, globDrop: () => { b(700 + V * 40, 420, .05); },
+      dev: () => run([60, 62, 64, 67, 69, 72], .04, .6, "marimba", .3), slotOpen: () => { run([60, 64, 67, 72, 67, 72, 76], .075, .6, "kalimba", .9); }, elite: () => { p(230, 120, .3, .9); b(300, 262, .36, .9, .02, 7, .4); b(284, 246, .38, .8, .3, 7, .4); }, miss: () => { n(1300, 700, .09, 1); }, absorb: () => { g(900, .1, .7); b(420, 860, .11); }, gooOn: () => { g(460, .2, .5); run([55, 62, 67, 71], .06, .6, "kalimba", .6); },
+      spit: () => { b(360, 800, .1); g(1000, .08, .7); }, eshoot: () => { b(520, 760, .07, 1); g(900, .07, .6); k(1500, .012, .4); }, warn: () => { m(74, 1, 0, "marimba", .16); m(74, 1, .12, "marimba", .2); m(62, .5, 0, "marimba", .16); }, steal: () => { b(860, 380, .15); n(1500, 700, .15, .5); }, bossWarn: () => { for (let i = 0; i < 3; i++) { p(240, 130, .24, 1, i * .34); m(58, .8, i * .34, "cello", .3); m(65, .5, i * .34, "cello", .3); } }, bossLand: () => { p(260, 52, .55, 1.1); k(900, .08, 1); g(520, .34, .9, .02); n(1100, 180, .45, .8); },
+      clear: () => { run([60, 64, 67, 72, 71, 72, 76], .13, .62, "kalimba", 1); m(48, .5, 0, "harp", 1.2); m(55, .4, .39, "harp", 1.2); m(60, .5, .78, "harp", 1.3); }, step: () => { g(700, .04); }};
     const q = /^multi(\d)$/.exec(id); if (q) run([60, 64, 67, 72, 76, 79].slice(0, +q[1] + 1), .05, .7, "marimba", .35); else if (S[id]) S[id](); else return null;
-    o = o.slice(0, Math.min(o.length, end)); lp(o, 3600); let c = 0; for (let i = 0; i < o.length; i++) { c += (o[i] - c) * .012; o[i] -= c; }
-    // 크기: 자주 나는 소리는 작게, 큰 사건은 조금 크게. 가장 큰 40ms 기준
-    const lv = /^(step|hover|manaBounce|hitSoft|aura113|globDrop)$/.test(id) ? .03 : /^(shoot|hit|dash|dashEnd|kill|miss|eshoot|boom|near|chestTick|miniDie|flow125|vine125|wall132|bomb|globThrow|spit|stone|warn|mine)$/.test(id) ? .058 : /^(click|tab|open|close|pick|drop|locked|equip|boing|skin|buy)$/.test(id) ? .062 : /^(killBig|slam|bossLand|bossWarn|chestLegend|relic|clear|dead|arena132|wallStun132|globLandBig|intro125|elite|hurt)$/.test(id) ? .12 : .085;
-    const w = .04 * SR | 0; let s = 0, M = 1e-9, pk = 0; for (let i = 0; i < o.length; i++) { s += o[i] * o[i]; if (i >= w) s -= o[i - w] * o[i - w]; if (s > M) M = s; pk = Math.max(pk, Math.abs(o[i])); }
-    const G = Math.min(lv / Math.sqrt(M / w), .5 / pk); for (let i = 0; i < o.length; i++) o[i] *= G; return fade(o, .01);
+    o = o.slice(0, Math.min(o.length, end)); lp(o, 6800); let c = 0; for (let i = 0; i < o.length; i++) { c += (o[i] - c) * .012; o[i] -= c; }
+    // 크기: 휴대폰 스피커로 실제 들리는 대역(350Hz 위)의 가장 큰 40ms를 기준으로 맞춤
+    const lv = /^(step|hover|manaBounce|globDrop)$/.test(id) ? .035 : /^(hitSoft|near|aura113|chestTick|flow125|miss|stone|manaPick|dashEnd)$/.test(id) ? .06 : /^(click|tab|open|close|pick|drop|locked|equip|boing|skin|buy)$/.test(id) ? .065 : /^(shoot|dash|eshoot|bomb|globThrow|spit|miniDie|miniSpawn|vine125|wall132|warn|absorb|mine)$/.test(id) ? .095 : /^(hit|kill|boom|bombLand|impact110|powerShot|counter|block|globLand|wave|devour|split|capture110|veilBreak)$/.test(id) ? .135 : /^hurt$/.test(id) ? .24 : /^(killBig|slam|bossLand|bossWarn|dead|wallStun132|globLandBig|arena132|intro125|elite)$/.test(id) ? .18 : .1;
+    const w = .04 * SR | 0; const hp = o.slice(), hk = 1 - Math.exp(-TAU * 350 / SR); for (let q = 0; q < 2; q++) { let y = 0; for (let i = 0; i < hp.length; i++) { y += (hp[i] - y) * hk; hp[i] -= y; } } let s = 0, M = 1e-9, pk = 0; for (let i = 0; i < o.length; i++) { s += hp[i] * hp[i]; if (i >= w) s -= hp[i - w] * hp[i - w]; if (s > M) M = s; pk = Math.max(pk, Math.abs(o[i])); }
+    const G = Math.min(lv / Math.sqrt(M / w), 1.5 / pk); for (let i = 0; i < o.length; i++) { const v = o[i] * G, a = Math.abs(v); o[i] = a > .55 ? Math.sign(v) * (.55 + .4 * Math.tanh((a - .55) / .4)) : v; } return fade(o, .01);
   }
   return { SR, song, fx };
 }
@@ -10636,10 +10638,10 @@ function unlock() {
   mediaSession();
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
-    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = .006; comp.release.value = .18; comp.connect(ac.destination);
+    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -11; comp.ratio.value = 3; comp.attack.value = .006; comp.release.value = .18; comp.connect(ac.destination);
     master = ac.createGain(); master.connect(comp);
-    bus.bgm = ac.createGain(); bus.bgm.connect(master);
-    const low = ac.createBiquadFilter(); low.type = "lowpass"; low.frequency.value = 4200; low.Q.value = .4; low.connect(master);   // 겹쳐도 귀를 찌르지 않게
+    bus.bgm = ac.createGain(); bus.duck = ac.createGain(); bus.bgm.connect(bus.duck).connect(master);
+    const low = ac.createBiquadFilter(); low.type = "lowpass"; low.frequency.value = 7200; low.Q.value = .4; low.connect(master);   // 겹쳐도 귀를 찌르지 않게
     bus.sfx = ac.createGain(); bus.sfx.connect(low); bus.ui = ac.createGain(); bus.ui.connect(low);
     apply(); startWorker(); next(1.5); setInterval(tick, 500); warm();
   }
@@ -10656,7 +10658,7 @@ const setMuted = (k, m) => { conf.mute[k] = m; ac ? apply() : save(); };
 
 // ── 효과음 재생 ──
 const IDS = "click hover tab open close boing pick drop locked equip near warp skin buy dash dashEnd wave hit hitSoft counter kill killBig capture110 impact110 powerShot shoot boom bomb bombLand devour miniSpawn miniDie slam shock113 veil113 veilBreak aura113 bloom113 rush113 arena132 arenaOff132 wall132 wallStun132 vent125 flow125 vine125 combo125 intro125 perfect multi1 multi2 multi3 multi4 multi5 comboMark upgrade atkUp stone manaPick manaBounce mine mineBreak chestTick chestCancel chestOpen chestLegend plantPick plantRare buff relic heal block hurt dead split reform globThrow globLand globLandBig globDrop dev slotOpen elite miss absorb gooOn spit eshoot warn steal bossWarn bossLand clear step".split(" "), KNOWN = new Set(IDS);
-const MANY = { hitSoft: 5, hit: 5, kill: 5, shoot: 5, dash: 4, stone: 5, manaPick: 4, manaBounce: 5, eshoot: 4, globLand: 4, step: 4, chestTick: 4, miniDie: 4, boom: 4, mine: 4 }, vars = id => MANY[id] || 2;
+const MANY = { hurt: 4, hitSoft: 5, hit: 5, kill: 5, shoot: 5, dash: 4, stone: 5, manaPick: 4, manaBounce: 5, eshoot: 4, globLand: 4, step: 4, chestTick: 4, miniDie: 4, boom: 4, mine: 4 }, vars = id => MANY[id] || 2;
 const SBUF = new Map(), put = (id, v, d) => { if (!d) return null; const b = ac.createBuffer(1, d.length, 24000); b.copyToChannel(d, 0); SBUF.set(id + "#" + v, b); return b; };
 async function warm() {                                                // 처음 한 번 뒤에서 모두 구워 둠
   for (let i = 0; i < IDS.length; i += 8) { const L = IDS.slice(i, i + 8).flatMap(id => Array.from({ length: vars(id) }, (_, v) => [id, v])).filter(([id, v]) => !SBUF.has(id + "#" + v)); const R = await ask("fx", L); if (!ac) return; if (R) L.forEach(([id, v], j) => put(id, v, R[j])); else for (const [id, v] of L) { if (!SBUF.has(id + "#" + v)) put(id, v, local().fx(id, v)); await idle(); } }
@@ -10665,16 +10667,19 @@ const GAP = { mine: 0.05, manaBounce: 0.05, manaPick: 0.08, eshoot: 0.09, warn: 
 const lastAt = {}, lastV = {}, tired = {}, mix = { jitter: 0.05, merge: 0.05 }; let live = 0;
 function configure({ jitter, merge }) { if (jitter != null) mix.jitter = Math.min(.05, jitter); if (merge != null) mix.merge = merge; }
 const UI_IDS = { click: 1, hover: 1, tab: 1, open: 1, close: 1, boing: 1, pick: 1, drop: 1, locked: 1, equip: 1, near: 1, warp: 1, skin: 1, buy: 1 };
+// 맞았을 때와 큰 타격은 음악이 잠깐 비켜 줘서 또렷하게 들림
+const DUCK = { hurt: .38, dead: .3, killBig: .62, bossLand: .55, slam: .7, wallStun132: .6, bossWarn: .6, globLandBig: .75 };
+function duck(k) { const g = bus.duck?.gain, t = now(); if (!g) return; g.cancelScheduledValues(t); g.setTargetAtTime(k, t, .012); g.setTargetAtTime(1, t + .22, .22); }
 function play(id, arg) {
   if (!ac || conf.mute.sfx) return;
   let rate = 1; if (id === "multi") id = "multi" + Math.max(1, Math.min(5, arg | 0 || 1)); else if (id === "globLand" && arg) id = "globLandBig"; else if ((id === "chestTick" || id === "stone") && arg > 0) rate = Math.min(1.7, arg);
   if (!KNOWN.has(id)) return; const t = now(), gap = Math.max(GAP[id] || 0, UI_IDS[id] ? 0 : mix.merge); if (gap && t - (lastAt[id] ?? -1) < gap) return;
   // 같은 소리가 이어지면 점점 작아졌다가 쉬면 돌아옴 · 바로 앞과 다른 벌을 냄
-  tired[id] = Math.max(0, (tired[id] || 0) - (t - (lastAt[id] ?? t)) * 2.2) + 1; lastAt[id] = t; if (live > 22 && !UI_IDS[id]) return;
+  tired[id] = Math.max(0, (tired[id] || 0) - (t - (lastAt[id] ?? t)) * 2.2) + 1; lastAt[id] = t; if (live > 26 && !UI_IDS[id] && !DUCK[id]) return;
   const n = vars(id); let v = Math.random() * n | 0; if (n > 1 && v === lastV[id]) v = (v + 1) % n; lastV[id] = v;
   try {
     const b = SBUF.get(id + "#" + v) || put(id, v, local().fx(id, v)); if (!b) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.playbackRate.value = rate * (UI_IDS[id] ? 1 + (Math.random() - .5) * .03 : 1 + (Math.random() * 2 - 1) * mix.jitter);
-    g.gain.value = Math.max(.42, 1 - Math.max(0, tired[id] - 2) * .11) * (.9 + Math.random() * .16); s.connect(g).connect(UI_IDS[id] ? bus.ui : bus.sfx); live++; s.onended = () => { live--; g.disconnect(); }; s.start();
+    g.gain.value = Math.max(.68, 1 - Math.max(0, tired[id] - 4) * .06) * (.9 + Math.random() * .16); s.connect(g).connect(UI_IDS[id] ? bus.ui : bus.sfx); live++; s.onended = () => { live--; g.disconnect(); }; s.start(); if (DUCK[id]) duck(DUCK[id]);
   } catch {}
 }
 
@@ -11264,30 +11269,8 @@ const D = {
  "개발자: 월광 에디션": ["Dev: Moonlight Edition", "開発者: 月光エディション"],
  "월광 에디션 켜짐 · 아공간 주머니 3×3": ["Moonlight Edition on · 3×3 Void Pouch", "月光エディション オン・亜空間ポーチ3×3"],
  "월광 에디션 꺼짐": ["Moonlight Edition off", "月光エディション オフ"],
- "배경음악을 구역마다 5곡 이상으로 전부 새로 만들었어요. 효과음도 부드럽게 다시 만들었어요": ["All-new music, five or more tracks per area, and softer sound effects", "BGMをエリアごとに5曲以上すべて新作に。効果音もやわらかく作り直した"],
- "물건마다 가방에서 차지하는 모양이 생겼어요. 돌려서 끼워 넣을 수 있고, 가방도 넓어졌어요": ["Every item now has its own shape in the bag. Rotate to fit, and the bag is bigger", "物ごとにかばんでの形ができた。回して詰められ、かばんも広くなった"],
- "비밀 주머니가 2×2 아공간 주머니로 바뀌었어요": ["The secret pouch is now a 2×2 Void Pouch", "秘密のポケットが2×2の亜空間ポーチに"],
- "하급 마석": ["Lesser Core", "下級魔石"],
- "중급 마석": ["Greater Core", "中級魔石"],
- "상급 마석": ["Grand Core", "上級魔石"],
- "작은 몬스터의 핵. 아직 미지근하다": ["The core of a small monster. Still lukewarm", "小さな魔物の核。まだぬるい"],
- "정예 몬스터의 핵. 손끝이 찌릿하다": ["The core of an elite. It tingles", "精鋭の核。指先がしびれる"],
- "두목의 핵. 안에서 마력이 소용돌이친다": ["A chief's core. Mana swirls inside", "頭目の核。中で魔力が渦巻く"],
- "고대 유적": ["Ancient Ruins", "古代遺跡"],
- "왕국보다 오래된 돌과 룬": ["Stone and runes older than the kingdom", "王国より古い石とルーン"],
- "기사단 요새": ["Knights' Fortress", "騎士団の要塞"],
- "무기와 보급품이 남은 성벽 안": ["Weapons and supplies left within the walls", "武器と物資が残る城壁の中"],
- "두목이 잠긴 상자를 지키는 곳": ["Where the chief guards a locked chest", "頭目が鍵付きの箱を守る場所"],
- "왕립 서고": ["Royal Archive", "王立書庫"],
- "마도서와 폐지가 쌓인 책의 무덤": ["A tomb of spellbooks and old paper", "魔導書と古紙が積もる本の墓"],
- "피난민이 두고 간 천막과 수레": ["Tents and carts left by refugees", "避難民が残した天幕と荷車"],
- "거목 숲": ["Giantwood", "巨木の森"],
- "쓰러진 고목과 산딸기, 벌집": ["Fallen trees, berries and hives", "倒れた古木、野いちご、蜂の巣"],
- "맞아서 탈출이 끊겼어요": ["You were hit. Escape interrupted", "攻撃を受けて脱出が中断した"],
- "폐쇄구역이 고대 유적, 기사단 요새, 마탑, 왕립 서고, 야영지, 거목 숲으로 새로 바뀌었어요": ["The Sealed Zone is now split into the Ancient Ruins, Knights' Fortress, Mage Tower, Royal Archive, camp and Giantwood", "閉鎖区域が古代遺跡、騎士団の要塞、魔塔、王立書庫、野営地、巨木の森に分かれた"],
- "몬스터가 하급·중급·상급 마석을 떨어뜨려요. 고물상이 비싸게 사 가요": ["Monsters drop lesser, greater and grand cores. The junk shop pays well for them", "魔物が下級・中級・上級魔石を落とす。古物商が高く買う"],
- "적 투사체와 물의 장막 같은 기술 효과, 고물상 화면을 새로 그렸어요": ["Redrew enemy shots, skill effects like the Water Veil, and the junk shop", "敵の弾、水のとばりなどの技の効果、古物商の画面を描き直した"],
- "열쇠가 아공간 주머니에 있어도 쓰이고, 탈출하다 맞으면 처음부터 다시예요": ["Keys work from the Void Pouch, and getting hit restarts your escape", "鍵は亜空間ポーチの中でも使え、脱出中に攻撃を受けると最初から"],
+ "공격·타격·처치 효과음을 또렷하고 힘 있게 다시 만들었어요": ["Rebuilt attack, impact and kill sounds with more punch and clarity", "攻撃・打撃・撃破の音を力強くはっきり作り直した"],
+ "맞았을 때 소리가 확실히 들리고, 그 순간 음악이 잠깐 작아져요": ["You can clearly hear getting hit, and the music dips for a moment", "被弾の音がはっきり聞こえ、その瞬間は音楽が少し下がる"],
  "프로토슬라임": ["ProtoSlime", "プロトスライム"],
  "검과 마법의 왕국이 무너졌다. 원소를 삼키고 고대 보스 셋을 물리쳐라.": ["The kingdom of sword and magic has fallen, and elemental beasts thrive. Swallow the elements and defeat three ancient bosses.", "剣と魔法の王国が滅びた。元素を飲み込み、三体の古代ボスを倒せ。"],
  "프로토슬라임 1.39를 달밤 그림으로 다시 그린 외전이에요": ["ProtoSlime 1.39, redrawn as a moonlit side story", "プロトスライム1.39を月夜の絵で描き直した外伝です"],
