@@ -838,6 +838,8 @@ body:not(.scene-title) #ov .btns{display:grid;grid-template-columns:repeat(2,min
 .jcard .jb{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}.jcard .cost{margin:0;gap:4px 11px}.jcard .cost em{font-size:15px;font-weight:800}.jcard .cost img{width:26px;height:26px}.jcard .jcnt{font-weight:800;font-size:16px;color:#ffe3a0;min-width:52px;text-align:center}#junkDim .jcard button{width:auto!important;max-width:none!important;min-width:96px;height:40px;min-height:40px!important;padding:0 14px;font-size:16px;font-weight:800;display:inline-flex;gap:5px;align-items:center;justify-content:center;white-space:nowrap}#junkDim .jcard .jic,#junkDim .jcard .mic{width:19px;height:19px}
 @media(orientation:landscape){body:not(.rotp) #junkDim .panel{width:min(780px,100%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:11px 14px}body:not(.rotp) #junkDim h2{display:contents}body:not(.rotp) #junkDim h2>.grow{grid-column:1;grid-row:1;align-self:center;white-space:nowrap}body:not(.rotp) #junkDim .tabs{grid-column:2;grid-row:1;align-self:center}body:not(.rotp) #junkDim h2>.jbadge{grid-column:3;grid-row:1;align-self:center;margin-right:56px}body:not(.rotp) #junkDim h2>.x{grid-column:3;grid-row:1;justify-self:end;align-self:center}
 body:not(.rotp) #junkBody{grid-column:1/-1;grid-row:2;height:min(calc(var(--vh)/var(--ui,1) - 116px),440px)}body:not(.rotp) #junkBody[data-t=stash]{display:grid;grid-template-columns:minmax(0,1fr) minmax(252px,38%);gap:14px}body:not(.rotp) #junkBody[data-t=stash] #junkDesk{display:flex;flex-direction:column;gap:9px;min-height:0}body:not(.rotp) #junkInfo{flex:1 1 auto;min-height:0;align-content:center}body:not(.rotp) #junkInfo .ja{grid-column:1/-1;grid-row:3;flex-direction:row;justify-content:space-between;margin-top:4px}body:not(.rotp) #junkSay{font-size:15px;padding:6px 12px}body:not(.rotp) #junkToad{width:50px;height:50px}body:not(.rotp) .jstash{background:#0c272d;border-radius:16px;padding:9px!important;grid-template-columns:repeat(auto-fill,minmax(52px,1fr))!important}body:not(.rotp) .jcards{grid-template-columns:repeat(2,minmax(0,1fr));height:100%;grid-auto-rows:min-content}body:not(.rotp) #junkHot{gap:9px!important}body:not(.rotp) #junkList{order:0}}#junkInfo.idle>small{align-self:center;font-size:15px}.jcard.max .jpic{align-self:center}
+#diffs.one{grid-template-columns:minmax(0,1fr)!important}#diffs.one button{min-height:84px}#diffs.one b{font-size:26px}
+@media(max-aspect-ratio:1/1){body.boss:not(.rot):has(#bagBtn:not([hidden])) #bossbar{left:12px!important;right:92px!important;width:auto!important;max-width:none!important;transform:none!important;translate:none!important;margin:0!important}}
 </style></head>
 <body class="scene-title">
 <div id="stage">
@@ -1039,7 +1041,7 @@ body:not(.rotp) #junkBody{grid-column:1/-1;grid-row:2;height:min(calc(var(--vh)/
     <p class="sub spc" id="spcSub" hidden></p>
     <p class="sub" id="startsSub">시작 기술 하나 · 보스를 잡을 때마다 기술이 하나씩 늘어나요</p>
     <div class="starts" id="starts"></div>
-    <p class="sub">난이도</p>
+    <p class="sub" id="diffSub">난이도</p>
     <div class="diffs" id="diffs"></div>
     <button class="jelly px lilac back" data-close>돌아가기</button>
   </div></div>
@@ -1268,7 +1270,7 @@ const COMBAT_FEEL={
   turn:2.25, brake:960, chainWindow:1.65, chainCount:3, dashRefund:.35, chainLock:3,
   normalStage:[83,96,110], bossHealth:[1680,2800,4280], opening:1.32, bossRecovery:.78, heartRate:[.5,.32,.5], clearHeal:1, counterWindow:.22, counterInv:.42, hurtInv:.92
 };
-const UPDATE = {ver:"2.2",label:"달밤 외전",notes:["점액탄 발사 방식 카드 8종: 쌍둥이, 연발, 앞뒤, 맴도는, 꼬임, 돌아오는, 왕방울, 사방 뿌리기","효과음을 전체적으로 줄이고, 소리마다 확실히 구분되게 바꿨어요"] };
+const UPDATE = {ver:"2.3",label:"달밤 외전",notes:["폐쇄구역은 출발점과 구역 자리가 판마다 완전히 달라져요","가운데로 갈수록 적이 강해지고 좋은 고물이 나와요. 한가운데엔 수호자 보스와 확정 전설 고물이 있어요","달빛 고리가 다섯 개로 늘어 지도 둘레에 고르게 놓여요","폐쇄구역은 난이도 선택 없이 바로 들어가요"] };
 // 치장(모자): only = 장착 가능한 스킨. Unity: CosmeticDef
 // mana = 상인 가격(마나석) · only 없으면 모든 스킨. shop:false = 상점에 안 나옴(명예 보상 등)
 const CLEAR_PRIZES=[
@@ -2447,16 +2449,18 @@ const SPOTS = {
   bundle: { name: "잃어버린 가방", n: [0, 0], r: 6,  t: .3 }
 };
 const RAID = {
-  time: { easy: 420, normal: 360, hard: 300 }, rx: 830, ry: 630, bag: [[8, 5], [8, 6], [9, 6], [9, 7], [10, 7]], pouch: [[2, 2], [3, 2], [3, 3]], moon: [[3, 3], [4, 3], [4, 4]], stack: { common: 5, rare: 3, epic: 1, legend: 1 },   // 칸 수 · 한 칸에 겹치는 개수
+  time: { easy: 420, normal: 420, hard: 420 }, rx: 830, ry: 630, bag: [[8, 5], [8, 6], [9, 6], [9, 7], [10, 7]], pouch: [[2, 2], [3, 2], [3, 3]], moon: [[3, 3], [4, 3], [4, 4]], stack: { common: 5, rare: 3, epic: 1, legend: 1 },   // 칸 수 · 한 칸에 겹치는 개수
  
   reach: 17, leave: 27, still: 14, search: { common: .5, rare: .85, epic: 1.3, legend: 1.9 }, hurtStop: .3,
   rarity: [{ common: 88, rare: 11.5, epic: .5, legend: 0 }, { common: 72, rare: 24, epic: 3.7, legend: .3 }, { common: 50, rare: 37, epic: 11.5, legend: 1.5 }, { common: 0, rare: 50, epic: 42, legend: 8 }],
   luck: { easy: 1, normal: 1.25, hard: 1.6 },                          // 영웅·전설 확률 배수
   slow: .12, slowFrom: .75, shoe: { cut: .4, spd: .03 }, hand: .2,
-  ring: { hold: .6, r: 25, time: 4.5, open: 50, late: .5, wave: { easy: 2, normal: 4, hard: 6 }, waveCd: 16 },
+  ring: { hold: .6, r: 25, time: 4.5, open: 45, late: .45, wave: { easy: 2, normal: 4, hard: 6 }, waveCd: 16 },
   guard: { near: 330, sight: 100, still: .55, time: .6, wake: 48, noise: 95, forget: 340 },
   wander: { first: 16, every: { easy: 22, normal: 15, hard: 11 }, max: 9 },
   low: { at: 75, every: { easy: 6.5, normal: 5, hard: 3.8 }, after: 2.6, drain: 3.6 },
+  // (2.3) 깊이: 가장자리 0 → 한가운데 1. 깊을수록 적이 많고 단단하고, 좋은 고물이 나옴
+  deep: { hp: 1.1, foe: .8, elite: .34, tier: [4.6, -.85] }, king: { sight: 95, leash: 430, hp: 1.15 },
   boss: { hp: 2.3, size: 1.22 }, drop: .14,
   // 마석이 나올 확률(등급이 높을수록 높음)과 등급 비율
   core: { mob: { p: .65, W: { core1: 90, core2: 10 } }, elite: { p: .86, W: { core1: 18, core2: 66, core3: 16 } }, boss: { p: .97, W: { core2: 35, core3: 65 } }, hunt: .55 },
@@ -2464,17 +2468,17 @@ const RAID = {
   // (2.0) 구역: 가운데 고대 유적, 둘레에 다섯 구역. 구역마다 바닥·건물·나오는 고물이 다름
   // g 지키는 적, r 크기, L 뒤질 곳 [종류, x, y], P 건물·장식 [종류, x, y, 막는 크기]. 좌우는 판마다 뒤집힘
   places: {
-    ruin: { name: "고대 유적", desc: "왕국보다 오래된 돌과 룬", g: 5, elite: 1, tier: 1, r: [165, 118], L: [["golem", -72, 8], ["golem", 72, 8], ["stele", -42, -44], ["stele", 42, -44], ["stele", 0, 64], ["chest", 0, -18]],
+    ruin: { name: "고대 유적", desc: "수호자가 지키는 가장 위험한 곳", g: 4, elite: 2, king: 1, tier: 2, r: [165, 118], L: [["golem", -72, 8], ["golem", 72, 8], ["stele", -42, -44], ["stele", 42, -44], ["stele", 0, 70], ["vault", 0, -40]],
       P: [["arch", 0, -92, 0], ["col", -66, -76, 7], ["col", 66, -76, 7], ["col2", -106, -30, 7], ["col2", 106, -30, 7], ["col", -108, 40, 7], ["col", 108, 40, 7], ["col2", -60, 82, 7], ["col2", 60, 82, 7]] },
-    fort: { name: "기사단 요새", desc: "무기와 보급품이 남은 성벽 안", g: 5, elite: 1, tier: 1, r: [150, 106], L: [["arms", -74, -22], ["arms", 74, -22], ["crate", -34, -46], ["crate", 34, -46], ["barrel", -94, 18], ["barrel", 94, 18], ["crate", -62, 46], ["crate", 62, 46], ["arms", 0, 54], ["chest", 0, -12]],
+    fort: { name: "기사단 요새", desc: "무기와 보급품이 남은 성벽 안", g: 4, r: [150, 106], L: [["arms", -74, -22], ["arms", 74, -22], ["crate", -34, -46], ["crate", 34, -46], ["barrel", -94, 18], ["barrel", 94, 18], ["crate", -62, 46], ["crate", 62, 46], ["arms", 0, 54], ["chest", 0, -12]],
       P: [["wall", -84, -72, 0], ["gate", 0, -84, 0], ["wall2", 84, -72, 0], ["banner", -44, -70, 3], ["banner", 44, -70, 3], ["dummy", -106, 58, 4], ["dummy", 106, 58, 4]] },
-    mage: { name: "봉인된 마탑", desc: "두목이 잠긴 상자를 지키는 곳", g: 4, boss: 1, tier: 2, r: [146, 104], L: [["vault", 0, 8], ["chest", -56, -14], ["chest", 56, -14], ["stele", -66, 44], ["stele", 66, 44], ["golem", 0, 66]],
+    mage: { name: "봉인된 마탑", desc: "마력이 새어 나오는 보라색 탑", g: 4, r: [146, 104], L: [["chest", -56, -14], ["chest", 56, -14], ["stele", -66, 44], ["stele", 66, 44], ["golem", 0, 66]],
       P: [["tower", 0, -58, 20], ["cryst", -100, -26, 8], ["cryst", 100, -26, 8], ["cryst2", -112, 34, 5], ["cryst2", 112, 34, 5]] },
-    lib: { name: "왕립 서고", desc: "마도서와 폐지가 쌓인 책의 무덤", g: 4, tier: 1, r: [142, 100], L: [["paper", -60, -20], ["paper", 60, -20], ["paper", -42, 46], ["paper", 42, 46], ["stele", -92, 14], ["stele", 92, 14], ["chest", 0, -8]],
+    lib: { name: "왕립 서고", desc: "마도서와 폐지가 쌓인 책의 무덤", g: 4, r: [142, 100], L: [["paper", -60, -20], ["paper", 60, -20], ["paper", -42, 46], ["paper", 42, 46], ["stele", -92, 14], ["stele", 92, 14], ["chest", 0, -8]],
       P: [["shelf", -74, -62, 0], ["shelf2", 0, -72, 0], ["shelf", 74, -62, 0], ["col2", -118, -28, 7], ["col2", 118, -28, 7], ["desk", 0, 78, 9]] },
-    camp: { name: "버려진 야영지", desc: "피난민이 두고 간 천막과 수레", g: 4, tier: 0, r: [142, 100], L: [["tent", -64, -34], ["tent", 64, -34], ["tent", 0, -64], ["cart", -92, 20], ["cart", 92, 20], ["crate", -40, 50], ["crate", 40, 50], ["barrel", 0, 60]],
+    camp: { name: "버려진 야영지", desc: "피난민이 두고 간 천막과 수레", g: 4, r: [142, 100], L: [["tent", -64, -34], ["tent", 64, -34], ["tent", 0, -64], ["cart", -92, 20], ["cart", 92, 20], ["crate", -40, 50], ["crate", 40, 50], ["barrel", 0, 60]],
       P: [["fire", 0, 0, 9], ["line", 112, -58, 0], ["post", -114, -46, 3]] },
-    wood: { name: "거목 숲", desc: "쓰러진 고목과 산딸기, 벌집", g: 4, tier: 0, r: [156, 110], L: [["fallen", -62, -20], ["fallen", 62, -20], ["log", -62, 40], ["log", 62, 40], ["stump", 0, -46], ["stump", 0, 56], ["bush", -114, 10], ["bush", 114, 10], ["bush", 0, 6]],
+    wood: { name: "거목 숲", desc: "쓰러진 고목과 산딸기, 벌집", g: 4, r: [156, 110], L: [["fallen", -62, -20], ["fallen", 62, -20], ["log", -62, 40], ["log", 62, 40], ["stump", 0, -46], ["stump", 0, 56], ["bush", -114, 10], ["bush", 114, 10], ["bush", 0, 6]],
       P: [["big", -98, -66, 13], ["big", 98, -66, 13], ["big", 0, -92, 13], ["shroom", -44, -60, 0], ["shroom", 44, -60, 0], ["shroom", -112, 56, 0], ["shroom", 112, 56, 0]] },
     // 1.9까지의 장소(하다 만 판을 이어갈 때만)
     depot: { name: "기사단 보급소", g: 3, L: [] }, paper: { name: "무너진 서고", g: 3, L: [] }, yard: { name: "옛 싸움터", g: 3, L: [] }, tower: { name: "룬 비석 언덕", g: 3, L: [] }, store: { name: "숨은 창고", g: 3, elite: 1, tier: 1, L: [] }, den: { name: "봉인된 마탑", g: 4, boss: 1, tier: 2, L: [] }
@@ -3690,9 +3694,9 @@ function bossStep(s,e,K,tgt,d,sp,dt,hurt) {
     if(P.id==="rush113"){e.followShots113=RUSH113.follow;e.st="walk";e.cd=0;return;}   // 돌진 직후 쉬지 않고 탄막
     if(e.followShots113>0&&P.mode==="projectile"){e.st="walk";e.cd=.05;return;}
     e.st="rest";
-    e.tm=CFG.combat109&&s.gm==="normal"?bossRest(s):0.55;
+    e.tm=CFG.combat109&&(s.gm==="normal"||s.gm==="raid")?bossRest(s):0.55;
     e.restStart=0;
-    if(CFG.combat109&&s.gm==="normal")s.ev.push({type:"opening",x:e.x,y:e.y});
+    if(CFG.combat109&&(s.gm==="normal"||s.gm==="raid"))s.ev.push({type:"opening",x:e.x,y:e.y});
   }return;
  }
  if(e.st==="rest"){if(e.tm<=0){e.st="walk";e.cd=CFG.combat1094?(BC[s.diff]||BC.normal).gap*(e.hp<e.max*.5?.72:1):e.hp<e.max*.5?1.05:1.55;}return;}
@@ -3943,12 +3947,15 @@ const worth=L=>L.reduce((a,id)=>a+JUNK[id].v,0);
 const raidLeft=R=>Math.max(0,R.time-R.t);
 const ringOpen=(R,o)=>R.t>=o.at;
 const edge=(R,x,y)=>Math.hypot(x/R.rx,y/R.ry);
+// (2.3) 깊이 0(가장자리)~1(한가운데)와 그 자리의 고물 등급
+const deepOf=(R,x,y)=>Math.max(0,1-edge(R,x,y));
+const tierAt=(R,x,y)=>Math.max(0,X.deep.tier[0]*deepOf(R,x,y)+X.deep.tier[1]);
 const msg=(s,a,b)=>s.ev.push({type:"raidMsg",a,b});
 const topItem=L=>L.reduce((m,id,i)=>m<0||JUNK[id].v>JUNK[L[m]].v?i:m,-1);
 
 // ── 지도 만들기 ──
 function rollItem(R,tier,spot){
-  const W={...X.rarity[Math.min(3,tier)]};W.epic*=R.luck;W.legend*=R.luck;
+  const t0=Math.max(0,Math.min(3,tier)),A0=X.rarity[Math.floor(t0)],A1=X.rarity[Math.ceil(t0)],W={};for(const k in A0)W[k]=A0[k]+(A1[k]-A0[k])*(t0%1);W.epic*=R.luck;W.legend*=R.luck;
   const O=["common","rare","epic","legend"],src=SPOTS[spot]?.like||spot,q=O.indexOf(pick(R,W)),at=i=>{const L={};for(const k in JUNK)if(JUNK[k].r===O[i]&&JUNK[k].at[src])L[k]=JUNK[k].at[src];return Object.keys(L).length?L:null;};
   for(let i=q;i>=0;i--){const L=at(i);if(L)return pick(R,L);}               // (1.8) 그곳에 있을 법한 것만. 그 등급이 없는 곳이면 한 단계씩 낮춰 찾고, 없으면 높은 쪽
   for(let i=q+1;i<4;i++){const L=at(i);if(L)return pick(R,L);}
@@ -3970,32 +3977,37 @@ function addSpot(s,R,k,x,y,tier,poi){
   R.spots.push(o);return o;
 }
 function raidInit(s,seed,o={}){
-  const R=s.raid={v:6,props:[],rs:(seed*2654435761+77)|0,t:0,time:X.time[s.diff],rx:X.rx,ry:X.ry,luck:X.luck[s.diff],nid:1,places:[],spots:[],rings:[],ground:[],
+  const R=s.raid={v:7,props:[],rs:(seed*2654435761+77)|0,t:0,time:X.time[s.diff],rx:X.rx,ry:X.ry,luck:X.luck[s.diff],nid:1,places:[],spots:[],rings:[],ground:[],
     up:{bag:0,pouch:0,hand:0,shoe:0,lamp:0,...(o.up||{})},bag:[],pouch:[],n:{search:{},boss:0,rival:0,vault:0},cd:X.wander.first,lowT:0,stop:0,now:null,dig:null,auto:false,ring:null,swap:null,told:{},dark:0,out:null};
   R.edition=!!o.edition;sizes(R);
-  const a0=rnd(R)*Math.PI*2,at=(a,k)=>({x:Math.cos(a)*R.rx*k,y:Math.sin(a)*R.ry*k}),spin=rnd(R)<.5?1:-1;
-  const st=at(a0,.8);s.p.x=st.x;s.p.y=st.y;R.start={x:st.x,y:st.y};
-  for(let i=0;i<60&&!H.free(s,s.p.x,s.p.y,14);i++){s.p.x=st.x+Math.cos(i)*i*3;s.p.y=st.y+Math.sin(i)*i*3;}
-  s.p.fx=s.p.x>0?-1:1;s.p.fy=0;
-  // 달빛 고리 셋: 멀지만 늘 열린 곳 · 나중에 열리는 곳 · 가까운 대신 가장 비싼 것을 내는 곳
-  for(const [k,a,d,when] of [["open",spin*(2.513+(rnd(R)-.5)*.16),.8,X.ring.open],["late",spin*(1.257+(rnd(R)-.5)*.16),.82,R.time*X.ring.late],["toll",-spin*(1.257+(rnd(R)-.5)*.16),.76,0]]){
-    const c=at(a0+a,d);let q=null;
-    for(let i=0;i<160&&!q;i++){const e=i*2.4,m=Math.sqrt(i)*9,p={x:Math.round(c.x+Math.cos(e)*m),y:Math.round(c.y+Math.sin(e)*m)};if(edge(R,p.x,p.y)<.86&&H.free(s,p.x,p.y,X.ring.r+9))q=p;}
+  // (2.3) 판마다 전부 새로 섞음: 구역 자리 · 고리 · 출발점. 한가운데만 늘 고대 유적
+  const a0=rnd(R)*Math.PI*2,at=(a,k)=>({x:Math.cos(a)*R.rx*k,y:Math.sin(a)*R.ry*k}),mixL=L=>{for(let i=L.length-1;i>0;i--){const j=Math.floor(rnd(R)*(i+1));[L[i],L[j]]=[L[j],L[i]];}return L;};
+  const kinds=mixL(["camp","wood","lib","fort","mage"]),dist=mixL([.52,.6,.68,.72,.56]),P=[];
+  const zone=(k,c)=>{const K=X.places[k];P.push(c);R.places.push({id:P.length-1,k,x:Math.round(c.x),y:Math.round(c.y),up:false,m:rnd(R)<.5?-1:1,rx:K.r[0],ry:K.r[1]});};
+  zone("ruin",{x:(rnd(R)-.5)*30,y:(rnd(R)-.5)*24});
+  kinds.forEach((k,i)=>zone(k,at(a0+i*1.2566+(rnd(R)-.5)*.2,dist[i])));
+  // 고리 다섯: 구역과 구역 사이에 하나씩, 지도를 빙 둘러 고르게
+  const RK=mixL(["open","open","late","late","toll"]);
+  RK.forEach((k,i)=>{
+    const c=at(a0+(i+.5)*1.2566+(rnd(R)-.5)*.16,.76+rnd(R)*.08);let q=null;
+    for(let n=0;n<160&&!q;n++){const e=n*2.4,m=Math.sqrt(n)*9,p={x:Math.round(c.x+Math.cos(e)*m),y:Math.round(c.y+Math.sin(e)*m)};if(edge(R,p.x,p.y)<.88&&H.free(s,p.x,p.y,X.ring.r+9)&&!R.places.some(z=>Math.hypot((p.x-z.x)/(z.rx+20),(p.y-z.y)/(z.ry+20))<1))q=p;}
     q=q||{x:Math.round(c.x),y:Math.round(c.y)};
-    R.rings.push({id:R.nid++,k,x:q.x,y:q.y,at:when,prog:0,cd:0});
-  }
-  // (2.0) 구역 여섯: 가운데 고대 유적, 출발점 가까이에 야영지와 숲, 그 너머에 서고와 요새, 맞은편 끝에 마탑. 고리는 구역과 구역 사이
-  const mix2=L=>rnd(R)<.5?L:[L[1],L[0]],[n1,n2]=mix2(["camp","wood"]),[m1,m2]=mix2(["lib","fort"]),P=[];
-  for(const [k,a,d] of [[n1,.628,.6],[n2,-.628,.6],["ruin",0,0],[m1,1.885,.6],[m2,-1.885,.6],["mage",Math.PI,.62]]){
-    const c=at(a0+a+(rnd(R)-.5)*.14,d),K=X.places[k];P.push(c);
-    R.places.push({id:P.length-1,k,x:Math.round(c.x+(d?0:(rnd(R)-.5)*30)),y:Math.round(c.y+(d?0:(rnd(R)-.5)*24)),tier:K.tier,up:false,m:rnd(R)<.5?-1:1,rx:K.r[0],ry:K.r[1]});
-  }
+    R.rings.push({id:R.nid++,k,x:q.x,y:q.y,at:0,prog:0,cd:0});
+  });
+  // 출발점: 바깥쪽 아무 데나(구역 안 · 고리 옆은 피함)
+  let st=null;for(let n=0;n<400&&!st;n++){const c=at(rnd(R)*6.2832,.6+rnd(R)*.3);if(R.places.some(z=>Math.hypot((c.x-z.x)/(z.rx+30),(c.y-z.y)/(z.ry+30))<1)||R.rings.some(o=>far(o,c)<150)||!H.free(s,c.x,c.y,14))continue;st=c;}
+  st=st||at(a0+.3,.88);s.p.x=st.x;s.p.y=st.y;R.start={x:st.x,y:st.y};s.p.fx=st.x>0?-1:1;s.p.fy=0;
+  const N=[...R.rings].sort((a,b)=>far(a,st)-far(b,st))[0];if(N.k!=="late"){const o=R.rings.filter(o=>o.k==="late").sort((a,b)=>far(b,st)-far(a,st))[0];o.k=N.k;N.k="late";}   // 바로 옆 고리는 나중에 열림
+  {let lt=0,op=0;for(const o of R.rings)o.at=o.k==="late"?R.time*X.ring.late+(lt++)*25:o.k==="open"?X.ring.open+(op++)*30:0;}
   s.clear128={x:1e7,y:R.rs,rx:1,ry:1,list:R.places.map(q=>({x:q.x,y:q.y,rx:q.rx+10,ry:q.ry+10}))};
   for(const q of R.places)for(const [k,x,y,r] of X.places[q.k].P)R.props.push({k,x:q.x+x*q.m,y:q.y+y,r,m:q.m,z:q.id});
-  for(const q of R.places)for(const [k,x,y] of X.places[q.k].L)addSpot(s,R,k,q.x+x*q.m,q.y+y,q.tier,q.id);
-  for(const k of X.loose)for(let i=0;i<8;i++){const c=at(rnd(R)*6.2832,Math.sqrt(rnd(R))*.88);if(R.places.some(o=>Math.hypot((o.x-c.x)/(o.rx+24),(o.y-c.y)/(o.ry+24))<1)||far(c,s.p)<90)continue;if(addSpot(s,R,k,c.x,c.y,far(c,s.p)>760?1:0,-1))break;}
+  for(const q of R.places)for(const [k,x,y] of X.places[q.k].L)addSpot(s,R,k,q.x+x*q.m,q.y+y,tierAt(R,q.x,q.y),q.id);
+  // 한가운데: 전설 하나와 영웅 하나는 반드시 있음
+  const best=(r,src)=>{const L=Object.keys(JUNK).filter(k=>JUNK[k].r===r&&JUNK[k].at[src]);return L[Math.floor(rnd(R)*L.length)];},C0=R.spots.filter(o=>o.poi===0),vt=C0.find(o=>o.k==="vault"),gl=C0.find(o=>o.k==="golem");
+  if(vt)vt.loot[0]=best("legend","chest");if(gl)gl.loot[0]="orb";
+  for(const k of X.loose)for(let i=0;i<8;i++){const c=at(rnd(R)*6.2832,Math.sqrt(rnd(R))*.88);if(R.places.some(o=>Math.hypot((o.x-c.x)/(o.rx+24),(o.y-c.y)/(o.ry+24))<1)||far(c,s.p)<90)continue;if(addSpot(s,R,k,c.x,c.y,tierAt(R,c.x,c.y),-1))break;}
   if(o.lost?.length){                                                   // 지난번에 떨어뜨린 내 가방: 한 번만 다시 찾을 수 있음
-    const L=P.filter(p=>far(p,s.p)>380),p=L[Math.floor(rnd(R)*L.length)]||P[3],b=addSpot(s,R,"bundle",p.x,p.y,0,-1);
+    const L=P.filter(p=>far(p,s.p)>380),p=L[Math.floor(rnd(R)*L.length)]||P[1],b=addSpot(s,R,"bundle",p.x,p.y,0,-1);
     if(b){b.loot=[...o.lost];b.mine=true;}
   }
   R.from={lost:[...(o.lost||[])],kit:[...(o.kit||[])]};
@@ -4093,24 +4105,27 @@ function calm(e,home){e.calm=true;e.see=0;e.home={x:home.x,y:home.y};}
 function guards(s,q){
   const R=s.raid,K=X.places[q.k];q.up=true;
   const put=()=>{const a=rnd(R)*6.2832,d=q.rx?.22+rnd(R)*.5:0;return q.rx?{x:q.x+Math.cos(a)*d*q.rx,y:q.y+Math.sin(a)*d*q.ry}:{x:q.x+Math.cos(a)*(18+d*34),y:q.y+Math.sin(a)*40};};
-  for(let i=0;i<K.g+(s.diff==="hard"?1:s.diff==="easy"?-1:0);i++){const p=put();H.spawn(s,H.kind(s),p.x,p.y);calm(last(s),p);}
-  for(let i=0;i<(K.elite||0)+(K.boss||0);i++){
-    const p=put();H.elite(s,p.x,p.y);const e=last(s);calm(e,p);
+  const dp=q.rx?deepOf(R,q.x,q.y):.3,hard=e=>{e.max=e.hp=Math.round(e.hp*(1+dp*X.deep.hp));};
+  for(let i=0,n=q.rx?Math.round(K.g*(.7+dp*X.deep.foe)):K.g;i<n;i++){const p=put();H.spawn(s,H.kind(s),p.x,p.y);calm(last(s),p);hard(last(s));}
+  for(let i=0,n=(K.elite||0)+(K.boss||0)+(q.rx&&!K.king&&dp>X.deep.elite?1:0);i<n;i++){
+    const p=put();H.elite(s,p.x,p.y);const e=last(s);calm(e,p);hard(e);
     if(K.boss){e.chief=true;e.max=e.hp=Math.round(e.hp*X.boss.hp);e.size*=X.boss.size;}
   }
+  if(K.king){H.boss(s,q.x,q.y+12);const e=last(s);calm(e,{x:q.x,y:q.y+12});e.king=true;e.max=e.hp=Math.round(e.hp*X.king.hp);}   // 유적의 수호자
 }
 function wake(s,e,loud){
   if(!e.calm)return;e.calm=false;e.provoked=true;e.see=0;e.cd=Math.max(e.cd,.35);
+  if(e.king){s.boss=e.id;s.ev.push({type:"raidKing",kind:e.kind,x:e.x,y:e.y});}
   if(loud)s.ev.push({type:"raidSpot",id:e.id,x:e.x,y:e.y,chief:!!e.chief});
-  for(const o of s.en)if(o.calm&&!o.dead&&far(o,e)<X.guard.wake)wake(s,o,false);
+  for(const o of s.en)if(o.calm&&!o.dead&&!o.king&&far(o,e)<X.guard.wake)wake(s,o,false);
 }
 function walkTo(e,q,v,dt){const d=far(e,q);if(d<2)return true;const k=Math.min(d,v*dt)/d;e.x+=(q.x-e.x)*k;e.y+=(q.y-e.y)*k;return d<6;}
 function calmStep(s,e,dt,quiet){
   const G=X.guard,R=s.raid,d=far(e,s.p);
-  if(e.provoked){e.provoked=false;wake(s,e,true);for(const o of s.en)if(o.calm&&far(o,e)<G.noise)wake(s,o,false);return;}
+  if(e.provoked){e.provoked=false;wake(s,e,true);for(const o of s.en)if(o.calm&&!o.king&&far(o,e)<G.noise)wake(s,o,false);return;}
   if(e.goto){if(walkTo(e,e.goto,ENEMIES[e.kind].speed*.9,dt)){e.home=e.goto;e.goto=null;}}
   else if(far(e,e.home)>34)walkTo(e,e.home,ENEMIES[e.kind].speed*.7,dt);
-  const r=G.sight*(quiet?G.still:1);
+  const r=(e.king?X.king.sight:G.sight)*(quiet?G.still:1);
   e.see=Math.max(0,e.see+(d<r?dt*(1.5-.7*d/r)/G.time:-dt*.8));
   if(e.see>=1)wake(s,e,true);
 }
@@ -4153,6 +4168,7 @@ function raidKill(s,e){
   const R=s.raid;if(!R||R.out)return;
   const out=[];
   if(e.bag){out.push(...e.bag);R.n.rival++;s.ev.push({type:"raidMsg",a:e.brave?"날치기를 잡았어요!":"줍꾼의 가방!",b:"떨어뜨린 고물을 주우세요"});}
+  else if(e.king){out.push("key",["moon","heart","excal"][Math.floor(rnd(R)*3)],rollItem(R,3,"chest"));R.n.boss++;s.ev.push({type:"raidKingEnd"});msg(s,"수호자를 쓰러뜨렸어요!","열쇠로 잠긴 상자를 열 수 있어요");}
   else if(e.chief){out.push("key",rollItem(R,3,"chest"),rollItem(R,2,"chest"));R.n.boss++;msg(s,"두목 처치!","열쇠로 잠긴 상자를 열 수 있어요");}
   else if(e.eliteSpawn)out.push(rollItem(R,1,"chest"));
   else if(rnd(R)<X.drop)out.push(rollItem(R,0,"cart"));
@@ -4164,7 +4180,7 @@ const fix14=R=>{const old=R.v!==2&&R.v!==3;if(R.v!==4){for(const k of ["bag","po
 // 칸이 줄었거나 옛 저장이면: 안 들어가는 것은 가방으로, 그래도 안 되면 발밑에
 const settle=s=>{const R=s.raid;sizes(R);for(const [L,f] of [[R.pouch,canPouch],[R.bag,canBag]])while(L.length&&!f(R,L)){const id=L.sort((a,b)=>JUNK[b].v-JUNK[a].v).pop();if(L===R.pouch)R.bag.push(id);else spill(s,id,s.p.x,s.p.y+3,true);}};
 const raidEdition=(s,on)=>{if(s?.raid){s.raid.edition=!!on;settle(s);}};
-const raidFix=s=>{const R=s.raid;if(!R||R.v===6)return;if(R.v<4)fix14(R);for(const e of s.en||[])if(e.bag)e.bag=e.bag.map(now17);R.v=6;R.props??=[];settle(s);};   // 옛 버전에서 하다 만 판을 이어갈 때
+const raidFix=s=>{const R=s.raid;if(!R||R.v>=6)return;if(R.v<4)fix14(R);for(const e of s.en||[])if(e.bag)e.bag=e.bag.map(now17);R.v=6;R.props??=[];settle(s);};   // 옛 버전에서 하다 만 판을 이어갈 때
 // ── 한 틱 ──
 // (1.5) 다가가서 "뒤지기" → 창이 열리고 하나씩 드러남 → 골라 담거나 모두 담기. 전투는 멈추지 않고, 멀어지면 닫힘
 const digOf=R=>R.dig==null?null:R.spots.find(o=>o.id===R.dig)||null;
@@ -4257,7 +4273,7 @@ function clockStep(s,dt){
   if(L<=0&&(R.drain=(R.drain??L1.drain)-dt)<=0){R.drain=L1.drain;H.drain(s);}
 }
 function raidStep(s,dt,ev0){
-  const R=s.raid;if(!R||R.out||s.over||s.el?.pending)return;if(R.v!==6)raidFix(s);
+  const R=s.raid;if(!R||R.out||s.over||s.el?.pending)return;if(R.v<6)raidFix(s);
   for(let i=ev0,n=s.ev.length;i<n;i++)if(s.ev[i].type==="hurt"){
     R.stop=X.hurtStop;
     for(const o of R.rings)if(o.prog>0){o.prog=0;o.hold=X.ring.hold;s.ev.push({type:"raidCut",x:o.x,y:o.y});}
@@ -4281,6 +4297,7 @@ function raidStep(s,dt,ev0){
     if(e.dead)continue;
     if(e.ctl)rivalStep(s,e,dt);
     else if(e.calm)calmStep(s,e,dt,quiet);
+    else if(e.king){if(Math.hypot(e.x-e.home.x,e.y-e.home.y)>X.king.leash||far(e,p)>X.king.leash){calm(e,e.home);e.provoked=false;e.st="walk";s.boss=null;s.ev.push({type:"raidKingEnd"});}}   // 너무 멀어지면 제자리로
     else if(!e.hunt14&&!e.bag&&!e.chief&&far(e,p)>X.guard.forget){calm(e,e);e.provoked=false;}
     const k=edge(R,e.x,e.y);if(k>1.02&&!e.hunt14){e.x/=k;e.y/=k;}
   }
@@ -4289,8 +4306,8 @@ function raidStep(s,dt,ev0){
   if(raidLeft(R)>X.low.at&&(R.cd-=dt)<=0){                               // 지나가는 떠돌이: 근처를 가로질러 감
     R.cd=W.every[s.diff];
     if(s.en.filter(e=>!e.dead&&far(e,p)<300).length<W.max){
-      const c=H.ring(s),n=1+(rnd(R)<.45?1:0);
-      if(edge(R,c.x,c.y)<1)for(let i=0;i<n;i++){H.spawn(s,H.kind(s),c.x+i*14,c.y+i*8);const e=last(s);calm(e,c);e.goto={x:p.x+(rnd(R)-.5)*90+i*14,y:p.y+(rnd(R)-.5)*70};}
+      const c=H.ring(s),dp=deepOf(R,p.x,p.y),n=1+(rnd(R)<.25+dp?1:0)+(rnd(R)<dp-.25?1:0);
+      if(edge(R,c.x,c.y)<1)for(let i=0;i<n;i++){H.spawn(s,H.kind(s),c.x+i*14,c.y+i*8);const e=last(s);calm(e,c);e.max=e.hp=Math.round(e.hp*(1+dp*X.deep.hp));e.goto={x:p.x+(rnd(R)-.5)*90+i*14,y:p.y+(rnd(R)-.5)*70};}
     }
   }
   searchStep(s,dt);groundStep(s,dt);ringStep(s,dt);
@@ -4365,7 +4382,7 @@ function raidJobDone(m,n){
   m.jelly+=J.j;m.mana+=J.m||0;A.jobs[n]={i:A.next++,p:0};raidMeta(m);return J;
 }
 
-return { get setRaid() { return setRaid; }, get stackOf() { return stackOf; }, get sizeOf() { return sizeOf; }, get groups() { return groups; }, get worth() { return worth; }, get raidLeft() { return raidLeft; }, get ringOpen() { return ringOpen; }, get topItem() { return topItem; }, get raidInit() { return raidInit; }, get shapeOf() { return shapeOf; }, get canBag() { return canBag; }, get canPouch() { return canPouch; }, get raidFits() { return raidFits; }, get raidDrop() { return raidDrop; }, get raidUse() { return raidUse; }, get raidHide() { return raidHide; }, get bagLay() { return bagLay; }, get raidPlace() { return raidPlace; }, get raidWants() { return raidWants; }, get swapFor() { return swapFor; }, get raidSwap() { return raidSwap; }, get raidSpeed() { return raidSpeed; }, get raidSteal() { return raidSteal; }, get raidKill() { return raidKill; }, get raidEdition() { return raidEdition; }, get raidFix() { return raidFix; }, get raidDig() { return raidDig; }, get raidOpen() { return raidOpen; }, get raidShut() { return raidShut; }, get raidPick() { return raidPick; }, get raidAuto() { return raidAuto; }, get raidPickAll() { return raidPickAll; }, get raidStep() { return raidStep; }, get raidMeta() { return raidMeta; }, get raidJob() { return raidJob; }, get jobHave() { return jobHave; }, get upNext() { return upNext; }, get raidNeed() { return raidNeed; }, get raidKit() { return raidKit; }, get raidSettle() { return raidSettle; }, get raidRates() { return raidRates; }, get priceOf() { return priceOf; }, get raidSell() { return raidSell; }, get raidSpare() { return raidSpare; }, get cartSum() { return cartSum; }, get raidPack() { return raidPack; }, get upReady() { return upReady; }, get raidUp() { return raidUp; }, get raidJobDone() { return raidJobDone; } };
+return { get setRaid() { return setRaid; }, get stackOf() { return stackOf; }, get sizeOf() { return sizeOf; }, get groups() { return groups; }, get worth() { return worth; }, get raidLeft() { return raidLeft; }, get ringOpen() { return ringOpen; }, get deepOf() { return deepOf; }, get topItem() { return topItem; }, get raidInit() { return raidInit; }, get shapeOf() { return shapeOf; }, get canBag() { return canBag; }, get canPouch() { return canPouch; }, get raidFits() { return raidFits; }, get raidDrop() { return raidDrop; }, get raidUse() { return raidUse; }, get raidHide() { return raidHide; }, get bagLay() { return bagLay; }, get raidPlace() { return raidPlace; }, get raidWants() { return raidWants; }, get swapFor() { return swapFor; }, get raidSwap() { return raidSwap; }, get raidSpeed() { return raidSpeed; }, get raidSteal() { return raidSteal; }, get raidKill() { return raidKill; }, get raidEdition() { return raidEdition; }, get raidFix() { return raidFix; }, get raidDig() { return raidDig; }, get raidOpen() { return raidOpen; }, get raidShut() { return raidShut; }, get raidPick() { return raidPick; }, get raidAuto() { return raidAuto; }, get raidPickAll() { return raidPickAll; }, get raidStep() { return raidStep; }, get raidMeta() { return raidMeta; }, get raidJob() { return raidJob; }, get jobHave() { return jobHave; }, get upNext() { return upNext; }, get raidNeed() { return raidNeed; }, get raidKit() { return raidKit; }, get raidSettle() { return raidSettle; }, get raidRates() { return raidRates; }, get priceOf() { return priceOf; }, get raidSell() { return raidSell; }, get raidSpare() { return raidSpare; }, get cartSum() { return cartSum; }, get raidPack() { return raidPack; }, get upReady() { return upReady; }, get raidUp() { return raidUp; }, get raidJobDone() { return raidJobDone; } };
 })();
 __M.core = (() => {
 const {exploreStep,bountyKill,clearSites,siteHit} = __M.explore;
@@ -5065,7 +5082,7 @@ setArena({hurt:(s,n,kind,how)=>hurtPlayer(s,n,kind,how)});
 setRaid({
   free:(s,x,y,r)=>{const B=biomeOf(s.el?(s.el.field==="rainforest"?2:0):0),O=B.obst;if(!O)return true;const cx=Math.floor(x/O.cell),cy=Math.floor(y/O.cell),k=Math.ceil(r/O.cell)+1;for(let j=-k;j<=k;j++)for(let i=-k;i<=k;i++){const q=obstAt(B,cx+i,cy+j);if(q&&!cleared(s.clear128,q.x,q.y)&&Math.hypot(q.x-x,(q.y-y)*1.15)<q.r+r)return false;}return true;},
   heal:(s,n)=>{const p=s.p;p.hp=Math.min(p.max,p.hp+n);s.ev.push({type:"heal",hp:p.hp,x:p.x,y:p.y});},
-  spawn:(s,k,x,y)=>spawnEnemy(s,k,x,y),elite:(s,x,y)=>spawnElite(s,x,y),kind:s=>pickSpawn(s).kind,ring:s=>ringPos(s),
+  spawn:(s,k,x,y)=>spawnEnemy(s,k,x,y),elite:(s,x,y)=>spawnElite(s,x,y),boss:(s,x,y)=>{const id=El.field(s)?.boss||"boss2";spawnEnemy(s,id,x,y);const e=s.en[s.en.length-1];e.st="walk";e.tm=0;e.pi=0;e.cd=ENEMIES[id].gap||1;},kind:s=>pickSpawn(s).kind,ring:s=>ringPos(s),
   drain:s=>{const p=s.p,d=p.dashT;p.inv=0;p.dashT=0;hurtPlayer(s,1,null,"moon");p.dashT=d;}
 });
 setPlus({rand,dmg:(s,e,n,kx,ky,src)=>dmgEnemy(s,e,n,kx,ky,src),secondary:(s,q,a,power,kind,skip)=>secondary(s,q,a,power,kind,skip),shock:(s,x,y)=>{shockAt(s,x,y,BR.wave*.7,BR.wavePower*.6,false);s.ev.push({type:"shock113",x,y});}});   // (1.25)
@@ -5224,7 +5241,8 @@ function spawnBoss(s) {
 }
 function bossDown(s, e) {
   const K = ENEMIES[e.kind], ST = STAGES[s.stage], p = s.p;
-  s.boss = null; if (s.over) return;                                  // 쓰러진 뒤 남은 탄이 보스를 잡아도 단계는 안 넘어감
+  s.boss = null; if (s.raid) { for (const q of s.eshots) q.life = 0; for (const q of s.epools) { q.tele = 0; q.life = 0; } return; }   // 폐쇄구역의 보스는 판을 끝내지 않음
+  if (s.over) return;                                  // 쓰러진 뒤 남은 탄이 보스를 잡아도 단계는 안 넘어감
   s.bossKills++;
   if(s.bossKills===1&&evolved97(s))say(s,p.x,p.y-18,"카드 진화","#fff7ec");
   for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; s.splats.push({ x: e.x + Math.cos(a) * 14, y: e.y + Math.sin(a) * 10, kind: "beetle", col: "wild", bossPool:true, bossKind:e.kind, affinity:BOSS_DEFS[e.kind]?.affinity||e.affinity, t: s.t, seed: s.nid++ }); }
@@ -9781,7 +9799,7 @@ function createRenderer(ctx, atlas, hooks = {}) {
     const R = s.raid, vw = st.vw, vh = st.vh;
     for (const e of s.en) if (e.calm && !e.dead && e.see > .04 && visible(e.x, e.y, 20)) { const h = (heads.get(e.id) ?? e.y - 16) - 9, u = Math.min(1, e.see); ell(e.x - ox, h - oy, 4.6, 4.6, "#0b2226", .8); ctx.strokeStyle = u > .65 ? "#ff7a52" : "#ffd35a"; ctx.lineWidth = 1.5; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(e.x - ox, h - oy, 3.3, -1.5708, -1.5708 + 6.2832 * u); ctx.stroke(); ell(e.x - ox, h - oy, 1.3, 1, "#fff6dc"); }
     if (R.out) return;
-    const L = R.rings.map(o => [o, ringOpen(R, o) ? o.k === "toll" ? "#ffcf6a" : "#a6ecf8" : "#7388a0", o.k]); for (const o of R.spots) if (o.mine && !o.open) L.push([o, "#8fe6ae", "bag"]);
+    const near3 = [...R.rings.filter(o => ringOpen(R, o)).sort((a, b) => Math.hypot(a.x - s.p.x, a.y - s.p.y) - Math.hypot(b.x - s.p.x, b.y - s.p.y)).slice(0, 3), ...R.rings.filter(o => !ringOpen(R, o)).sort((a, b) => a.at - b.at).slice(0, 1)], L = near3.map(o => [o, ringOpen(R, o) ? o.k === "toll" ? "#ffcf6a" : "#a6ecf8" : "#7388a0", o.k]); for (const o of R.spots) if (o.mine && !o.open) L.push([o, "#8fe6ae", "bag"]);
     const used = []; for (const [o, c, k] of L.sort((a, b) => (ringOpen(R, b[0]) || b[2] === "bag") - (ringOpen(R, a[0]) || a[2] === "bag"))) {
       const sx = o.x - ox, sy = o.y - oy; if (sx > 6 && sy > 6 && sx < vw - 6 && sy < vh - 6) continue;
       const cx = vw / 2, cy = vh / 2, a = Math.atan2(sy - cy, sx - cx), m = 21, q = Math.min((vw / 2 - m) / Math.abs(Math.cos(a) || 1e-6), (vh / 2 - m) / Math.abs(Math.sin(a) || 1e-6)), on = k === "bag" || ringOpen(R, o);
@@ -11369,8 +11387,17 @@ const D = {
  "거목 숲": ["Giantwood", "巨木の森"],
  "쓰러진 고목과 산딸기, 벌집": ["Fallen trees, berries and hives", "倒れた古木、野いちご、蜂の巣"],
  "맞아서 탈출이 끊겼어요": ["You were hit. Escape interrupted", "攻撃を受けて脱出が中断した"],
- "점액탄 발사 방식 카드 8종: 쌍둥이, 연발, 앞뒤, 맴도는, 꼬임, 돌아오는, 왕방울, 사방 뿌리기": ["Eight shot-type cards: twin, rapid, front and back, orbit, helix, boomerang, heavy and spray", "撃ち方カード8種: 双子、連発、前後、周回、ねじれ、戻り、大玉、全方位"],
- "효과음을 전체적으로 줄이고, 소리마다 확실히 구분되게 바꿨어요": ["Sound effects are quieter overall and easier to tell apart", "効果音を全体的に小さくし、聞き分けやすくした"],
+ "수호자가 지키는 가장 위험한 곳": ["The most dangerous place, watched by the Guardian", "守護者が守る最も危険な場所"],
+ "마력이 새어 나오는 보라색 탑": ["A violet tower leaking mana", "魔力が漏れ出す紫の塔"],
+ "유적의 수호자": ["Guardian of the Ruins", "遺跡の守護者"],
+ "수호자를 쓰러뜨렸어요!": ["Guardian defeated!", "守護者を倒した！"],
+ "고대 유적의 수호자 쓰러뜨리기": ["Defeat the Guardian of the Ruins", "古代遺跡の守護者を倒す"],
+ "들어가기": ["Enter", "入る"],
+ "가운데로 갈수록 위험하고 값진 것이 나와요": ["Danger and treasure grow toward the center", "中央に近いほど危険で、値打ち物が出る"],
+ "폐쇄구역은 출발점과 구역 자리가 판마다 완전히 달라져요": ["In the Sealed Zone, your start and every district now change each run", "閉鎖区域は出発点と区域の位置が毎回まったく変わる"],
+ "가운데로 갈수록 적이 강해지고 좋은 고물이 나와요. 한가운데엔 수호자 보스와 확정 전설 고물이 있어요": ["Enemies and loot get better toward the center, where a Guardian boss and a guaranteed legendary wait", "中央に近いほど敵が強く良い古物が出る。中央には守護者ボスと確定の伝説古物"],
+ "달빛 고리가 다섯 개로 늘어 지도 둘레에 고르게 놓여요": ["Five moonlit rings, spread evenly around the map", "月光の輪が5つに増え、地図の周りに均等に置かれる"],
+ "폐쇄구역은 난이도 선택 없이 바로 들어가요": ["The Sealed Zone no longer has a difficulty choice", "閉鎖区域は難易度選択なしですぐ入れる"],
  "프로토슬라임": ["ProtoSlime", "プロトスライム"],
  "검과 마법의 왕국이 무너졌다. 원소를 삼키고 고대 보스 셋을 물리쳐라.": ["The kingdom of sword and magic has fallen, and elemental beasts thrive. Swallow the elements and defeat three ancient bosses.", "剣と魔法の王国が滅びた。元素を飲み込み、三体の古代ボスを倒せ。"],
  "프로토슬라임 1.39를 달밤 그림으로 다시 그린 외전이에요": ["ProtoSlime 1.39, redrawn as a moonlit side story", "プロトスライム1.39を月夜の絵で描き直した外伝です"],
@@ -12893,7 +12920,7 @@ function raidGo() { const field = raidField(), o = { ...raidKit(meta), field }; 
 function start() {
   redraw = true; ov.hidden = true; setScene("game"); COMBO.hidden = true; bgmHold = false; bgmWait = performance.now() + 900;
   if (!meta.skills.includes(startSkill)) startSkill = "dash";
-  const gm = curMode(), sk0 = startSkill;
+  const gm = curMode(), sk0 = startSkill; if (gm === "raid") diff = "normal";   // 폐쇄구역은 난이도가 하나
   const pickedSpecies=curSpecies();
   const unl = gm === "rush" ? [sk0, ...DAILY_SK.filter(k => k !== sk0 && meta.skills.includes(k))].slice(0, 3) : [sk0];   // 보스 러시: 가진 기술로 칸 3개 채워 시작
   s = createGame(++seed, { elements:triMode, spawnR: Math.hypot(VW, VH) / 2 + 30, preset: [sk0, null, null], freeStones: dev, diff, skin, hat: hatOn(), knight: hasHonor(meta, "knight"), unlocked: unl, species: triMode&&SPECIES[pickedSpecies].extra?"base":pickedSpecies, mode: gm, raid: gm === "raid" ? raidGo() : null, owned: [...meta.skills], mods: mods(meta), features: feats(), unlocks: [...meta.unlocks], curse: curseFx(meta) });   // 오늘의 도전은 저주 없이(모두 같은 조건)
@@ -13832,7 +13859,8 @@ function drawDiffs() {
     return `<button class="jelly px ${id === startSkill ? "butter" : o ? "" : "dim"} st${o ? "" : " locked"}" data-start="${id}" aria-pressed="${id === startSkill}" aria-label="${K.name}${o ? "" : " (잠김)"}">${o ? `<img src="${ICO[K.icon]}" alt="">` : `<span class="lock"></span>`}<span class="nm">${o ? K.name : B ? `${B.stage}단계` : "마나석"}</span></button>`; }).join("");   // 잠김: 아이콘 자리에 자물쇠(가운데) + 짧은 이름(버튼 밖 넘침 방지)
   $$("[data-start]").forEach(b => jelly(b, () => { const id = b.dataset.start; if (!meta.skills.includes(id)) { sfx.play("locked"); kick(b, 0.35); toast(skillBoss(id) ? `${SKILLS[id].name}: ${skillBoss(id).stage}단계 보스를 처음 잡으면 해금` : `${SKILLS[id].name}: 점액 제단 마나석 탭에서 해금`); return; }
     startSkill = id; try { localStorage.setItem("moon10.start", id); } catch {} drawDiffs(); kick($(`[data-start=${id}]`), 0.4); sfx.play("equip"); }, null));
-  $("diffs").innerHTML=Object.entries(DIFFS).map(([k,D])=>{
+  { const one = gm === "raid"; $("diffSub").hidden = one; $("diffs").classList.toggle("one", one); if (one) { $("diffs").innerHTML = `<button class="jelly px mint" data-diff="normal"><b>${tr("들어가기")}</b><small>${tr("가운데로 갈수록 위험하고 값진 것이 나와요")}</small></button>`; } }
+  if (gm !== "raid") $("diffs").innerHTML=Object.entries(DIFFS).map(([k,D])=>{
     const h=META.honors.find(x=>x.diff===k),record=meta.best?.byDifficulty?.[k];
     const prize=tr({easy:"트로피",normal:"원소 피해 +10%",hard:"용사 스킨"}[k]);
     const best=record?Math.floor(record.best/60)+":"+String(record.best%60).padStart(2,"0"):"";
@@ -14059,13 +14087,15 @@ function raidHud(force) {                                              // (1.4) 
 }
 function stageHud(force) {
   BAG.hidden = !s.raid; if (!s.raid && (!DIG.hidden || !LOOT.hidden)) { DIG.hidden = LOOT.hidden = true; DIG._k = ""; LV = null; }
-  if (s.raid) { raidHud(force); if (!BOSSBAR.hidden) { BOSSBAR.hidden = true; document.body.classList.remove("boss"); } return; }
+  if (s.raid) raidHud(force); if (s.raid && !(s.boss && s.en.some(e => e.id === s.boss))) { if (!BOSSBAR.hidden) { BOSSBAR.hidden = true; document.body.classList.remove("boss"); } return; }
   // 꼭 필요한 것만: 보스까지 남은 시간(10초 전 깜빡) + 잡으면 받을 기술 아이콘
+  if (!s.raid) {
   const left = Math.max(0, Math.ceil(stageDur(s) - s.stageT)), rw = nextReward();
   const txt = (s.boss ? "보스전" : `보스 <i>${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}</i>`) + (rw ? ` <img src="${ICO[SKILLS[rw].icon]}" alt="보상 ${SKILLS[rw].name}">` : "");
   if (force || STAGE._v !== txt) { STAGE._v = txt; STAGE.innerHTML = txt; STAGE.classList.toggle("soon", !s.boss && left <= 10); }
   if (s.el) { const RI = $("resInfo"), it = `<span>${El.field(s)?.name || STAGES[0].name}</span>` + (s.boss ? "<span>보스전</span>" : `<span>보스</span><i>${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}</i>`);
     if (force || RI._v !== it) { RI._v = it; RI.innerHTML = it; RI.classList.toggle("soon", !s.boss && left <= 10); } }
+  }
   const b = s.boss && s.en.find(e => e.id === s.boss);
   if (b) {
     if (BOSSBAR.hidden||BOSSBAR._phase!==!!b.awake96) { BOSSBAR._phase=!!b.awake96; BOSSBAR.hidden = false; document.body.classList.add("boss"); const def=BOSS_DEFS[b.kind],pic=$("bossFace");
@@ -14190,7 +14220,7 @@ function result(win) {
   const m = Math.floor(s.end.t / 60), sec = String(Math.floor(s.end.t % 60)).padStart(2, "0");
   const gm = s.event || s.gm || "normal", MD = gm !== "normal" ? MODES[gm].name + " · " : "", where = gm === "endless" && s.loop ? `${s.loop}바퀴 · ${El.field(s)?.name||STAGES[s.stage].name}` : `${s.stage + 1}단계 ${El.field(s)?.name||STAGES[s.stage].name}`;
   screen(win ? "클리어!" : "녹아내렸다", `${MD}${tr(DIFFS[s.diff].name)} ×${META.diffMul[s.diff]} · ${win ? "모든 단계 클리어" : where} · ${m}:${sec}`, "다시 하기");
-  $("junkBtn").hidden = !s.raid; if (s.raid) { raidResult(win, `${MD}${tr(DIFFS[s.diff].name)} · ${tr(El.field(s)?.name || "")} · ${m}:${sec}`); return; }
+  $("junkBtn").hidden = !s.raid; if (s.raid) { raidResult(win, `${MD}${tr(El.field(s)?.name || "")} · ${m}:${sec}`); return; }
   const T = (ic, v, label, cls = "") => `<div class="lt ${cls}">${ic}<b>${v}</b><small>${label}</small></div>`, img = u => `<img src="${u}" alt="">`;
   // 얻은 전리품만(통계·0개 항목은 빼고): 젤리 · 마나석 · 새 기술 · 유물 · 과제·명예·저주 보상
   const earned = settled ? settled.earned : 0, F = s.forage || {};
@@ -14308,6 +14338,7 @@ function drawRaidMap(c) {
   const R = s.raid, box = c.getBoundingClientRect(), k = Math.min(3, devicePixelRatio || 1), W = Math.max(200, c.clientWidth), H = Math.max(130, c.clientHeight); c.width = W * k; c.height = H * k; const g = c.getContext("2d"); g.scale(k, k);
   const z = Math.min((W - 26) / 2 / R.rx, (H - 26) / 2 / R.ry), zx = Math.min((W - 30) / 2 / R.rx, z * 1.85), X = x => W / 2 + x * zx, Y = y => H / 2 + y * z, el = s.el?.field, C = { rainforest: ["#1f4a43", "#2f6d55"], abyss: ["#1d3c66", "#2c5f94"], lava: ["#4a2b3a", "#7c4338"] }[el] || ["#1f4a43", "#2f6d55"];
   g.fillStyle = C[1]; g.globalAlpha = .38; g.fill(V.blob(W / 2, H / 2, R.rx * zx + 7, R.ry * z + 7, 34, 11, .03)); g.globalAlpha = 1; g.fillStyle = C[0]; g.fill(V.blob(W / 2, H / 2, R.rx * zx, R.ry * z, 30, 7, .025));
+  if (R.places[0]?.rx) { g.save(); g.translate(W / 2, H / 2); g.scale(R.rx * zx, R.ry * z); const G = g.createRadialGradient(0, 0, 0, 0, 0, .8); G.addColorStop(0, "rgba(255,84,66,.5)"); G.addColorStop(.45, "rgba(255,120,70,.2)"); G.addColorStop(1, "rgba(255,120,70,0)"); g.fillStyle = G; g.beginPath(); g.arc(0, 0, .8, 0, 7); g.fill(); g.restore(); }
   g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
   const used = [], text = (t, x, y, col, sz = 12, must = true) => { g.font = `800 ${sz}px "Malkang",sans-serif`; const w = g.measureText(t).width / 2 + 3; x = Math.max(w, Math.min(W - w, x)); y = Math.max(7, Math.min(H - 7, y));   // 글자끼리 겹치면 위아래로 비키고, 자리가 없으면 덜 중요한 이름은 뺌
     const hit = v => used.some(q => Math.abs(q[0] - x) < q[2] + w - 2 && Math.abs(q[1] - v) < sz + 1), v = [y, y + 13, y - 13, y + 24, y - 26].find(v => v > 6 && v < H - 6 && !hit(v)); if (v === undefined && !must) return; y = v ?? y; used.push([x, y, w]); g.lineWidth = 3; g.strokeStyle = "#0b2226"; g.strokeText(t, x, y); g.fillStyle = col; g.fillText(t, x, y); };
@@ -14327,7 +14358,7 @@ const MAPI = {};
 // ── 고물상: 창고 · 개조 · 의뢰 ──
 let junkTab = "stash", junkSel = null, cart = {}, talkN = 0;
 const say = (k, v) => { const L = RAID.talk[k], e = $("junkSay"); e.textContent = v || L[talkN++ % L.length]; e.classList.remove("on"); void e.offsetWidth; e.classList.add("on"); kick($("junkToad0"), k === "l" ? .5 : .28); };
-const jobText = J => J.t === "bring" ? `${JUNK[J.item].name} ${J.n}개 가져오기` : J.t === "search" ? `${SPOTS[J.spot].name} ${J.n}번 뒤지기` : J.t === "out" ? `${J.n}번 탈출하기` : J.t === "haul" ? `한 번에 고물값 ${J.n} 넘게 들고 나오기` : { boss: "봉인된 마탑의 두목 쓰러뜨리기", rival: "다른 줍꾼 잡기", toll: "두꺼비의 통행료 고리로 나가기", vault: "잠긴 상자 열기" }[J.t];
+const jobText = J => J.t === "bring" ? `${JUNK[J.item].name} ${J.n}개 가져오기` : J.t === "search" ? `${SPOTS[J.spot].name} ${J.n}번 뒤지기` : J.t === "out" ? `${J.n}번 탈출하기` : J.t === "haul" ? `한 번에 고물값 ${J.n} 넘게 들고 나오기` : { boss: "고대 유적의 수호자 쓰러뜨리기", rival: "다른 줍꾼 잡기", toll: "두꺼비의 통행료 고리로 나가기", vault: "잠긴 상자 열기" }[J.t];
 const upIco = k => V.vecURL({ bag: "raid:bag", pouch: "junk:rune", hand: "card:spd", shoe: "junk:boot", lamp: "junk:lamp" }[k], 24, 24);
 const countUp = (e, a, b) => { if (meta.inf) return; const t0 = performance.now(), D = 700, f = t => { const u = Math.min(1, (t - t0) / D); e.textContent = Math.round(a + (b - a) * (1 - (1 - u) ** 3)); if (u < 1) requestAnimationFrame(f); }; e.textContent = a; setTimeout(() => requestAnimationFrame(f), 380); };
 function drawJunk() {
@@ -14426,6 +14457,8 @@ function handle(e) {
     case "raidEmpty": if (e.mine) toast("잃어버린 가방을 되찾았어요!"); break;
     case "burst22": sfx.play("shoot"); break;
     case "raidZone": sfx.play("combo125"); banner(tr(RAID.places[e.k].name), tr(RAID.places[e.k].desc)); break;
+    case "raidKing": bgmHold = true; sfx.play("bossWarn"); sfx.setBgm(bossSong(e.kind)); banner(tr("유적의 수호자"), tr(BOSS_DEFS[e.kind]?.name || "")); break;
+    case "raidKingEnd": bgmHold = false; bgmWait = performance.now() + 1500; break;
     case "raidCut": sfx.play("chestCancel"); toast("맞아서 탈출이 끊겼어요"); break;
     case "raidKey": sfx.play("slotOpen"); toast("열쇠로 상자를 열었어요"); break;
     case "raidSpot": sfx.play("warn"); pop(e.x, e.y - 20, "!", "#ff7a52", "big"); break;
