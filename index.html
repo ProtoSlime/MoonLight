@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="moon-ver" content="10.8">
+<meta name="moon-ver" content="10.9">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>문라이트</title>
@@ -19,8 +19,8 @@
 <script>
 // 오류 기록: 화면에 띄우지 않고 기록만(최근 40개, 저장 moon.errlog) → 설정 > 개발자: 에러 로그에서 확인
 try { for (const k of Object.keys(localStorage)) if (k.startsWith("moon" + "goo.")) { const n = "moon." + k.slice(8); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(k)); localStorage.removeItem(k); } } catch {}   // 옛 이름으로 저장한 설정 옮기기
-window.__errLog = (() => { try { if (localStorage.getItem("moon.errver") !== "10.8") { localStorage.setItem("moon.errver", "10.8"); localStorage.removeItem("moon.errlog"); } return JSON.parse(localStorage.getItem("moon.errlog")) || []; } catch { return []; } })();
-window.__logErr = msg => { const L = window.__errLog, d = new Date(); L.push(`${d.toLocaleDateString()} ${d.toLocaleTimeString()} · 10.8 · ${msg}`); if (L.length > 40) L.splice(0, L.length - 40); try { localStorage.setItem("moon.errlog", JSON.stringify(L)); } catch {} };
+window.__errLog = (() => { try { if (localStorage.getItem("moon.errver") !== "10.9") { localStorage.setItem("moon.errver", "10.9"); localStorage.removeItem("moon.errlog"); } return JSON.parse(localStorage.getItem("moon.errlog")) || []; } catch { return []; } })();
+window.__logErr = msg => { const L = window.__errLog, d = new Date(); L.push(`${d.toLocaleDateString()} ${d.toLocaleTimeString()} · 10.9 · ${msg}`); if (L.length > 40) L.splice(0, L.length - 40); try { localStorage.setItem("moon.errlog", JSON.stringify(L)); } catch {} };
 addEventListener("unhandledrejection", e => window.__logErr("Promise: " + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)));
 addEventListener("error", e => {
   const t = e.target; if (t && t !== window && !(t.tagName === "SCRIPT" && t.src.startsWith(location.origin))) return;   // 외부 글꼴 등은 무시
@@ -4412,6 +4412,7 @@ body.home84.scene-game #side #frontBtn{display:flex;align-items:center;gap:4px;f
 #tdDim:not(.wide) #tdHud #tdLifeLabel{display:inline}
 </style><script>
 (function(){
+ try{if(!localStorage.getItem("moon10.ver")&&!localStorage.getItem("moon10.meta")&&!localStorage.getItem("moon.lang"))document.documentElement.classList.add("first109")}catch{document.documentElement.classList.add("first109")}
  const n=navigator;
  if(n.userAgentData?.mobile||/Android|Mobile|iPhone|iPod|iPad/i.test(n.userAgent)||n.platform==="MacIntel"&&n.maxTouchPoints>1||matchMedia("(pointer:coarse)").matches)
   document.documentElement.classList.add("touch108")
@@ -4421,6 +4422,60 @@ body.home84.scene-game #side #frontBtn{display:flex;align-items:center;gap:4px;f
 html.touch108 :is(kbd,.hk,.kc:not([data-pane="mo"] *),.kb,[data-pane="pc"]){display:none!important}
 html.touch108 body.scene-lobby #lobDash,html.touch108 #actBtn.on{display:block}
 @media(pointer:coarse){html body :is(kbd,.hk,.kc:not([data-pane="mo"] *),.kb,[data-pane="pc"]){display:none!important}}
+</style><style>#langBtn[hidden]{display:none!important}
+#tdDim #tdHud .tdStat{background:none;border:none;box-shadow:none;padding:0;min-width:0}
+#tdLife{display:flex;--hp:clamp(14px,4.7vw,25px);gap:clamp(1px,.45vw,4px);filter:drop-shadow(0 2px 1px #051c25)}
+#tdDim.wide #tdLife{--hp:clamp(18px,5.6vh,26px)}
+#tdDim #tdShade.settings109>section{padding:15px;box-sizing:border-box;width:min(98%,390px);border-width:4px}
+#tdShade.settings109 #tdBody{display:grid;gap:10px;font-size:15px}
+.stats109{display:flex;border-radius:12px;background:#18413f;color:#cae3d9;padding:8px 0}
+.stats109 span{flex:1;text-align:center;font-size:13px}
+.stats109 span+span{border-left:1px solid #63837c}
+.stats109 b{display:block;font-size:17px;color:#fff4cb}
+.rates109{background:#fff6dc;border:1px solid #d4b780;border-radius:12px;padding:9px 12px}
+.rates109 #tdRates108{gap:3px 18px;margin:6px 0;font-size:15px}
+.rates109 #tdRates108 span{border-color:#dfccab;align-items:center;gap:5px}
+.rates109 #tdRates108 span:before{content:"";width:8px;height:8px;border-radius:50%;background:#757263}
+.rates109 span:nth-child(2):before{background:#2780b9!important}
+.rates109 span:nth-child(3):before{background:#9651b6!important}
+.rates109 span:nth-child(4):before{background:#d48710!important}
+.rates109 #tdRates108 b{margin-left:auto;color:#103f41;font-size:17px}
+.rates109 small,.notice109{color:#694a31;font-size:13px}
+.bonus109{display:flex;justify-content:space-between;padding:0 4px}
+.bonus109 b{color:#16553f}
+#tdTune,.notice109{text-align:center}
+#tdShade.settings109 #tdOptions{margin:9px 0}
+#tdShade.settings109 #tdChoices{margin:5px 0}
+@media(orientation:landscape) and (min-width:540px){
+ #tdDim.wide #tdShade.settings109>section{width:min(99%,668px);padding:10px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;align-items:center}
+ #tdShade.settings109 #tdBody{display:contents}
+ .settings109 #tdTitle{grid-column:1/-1;margin:0!important}
+ .rates109{grid-column:2;grid-row:2/5;align-self:stretch;display:grid;align-content:center;padding:6px 10px}
+ .settings109 .stats109{grid-column:1;grid-row:2;padding:5px 0}
+ .settings109 #tdTune{grid-column:1;grid-row:3;font-size:14px}
+ .settings109 #tdOptions{grid-column:1;grid-row:4;margin:0!important}
+ .settings109 .notice109{grid-column:1;grid-row:5;font-size:12px}
+ .settings109 .bonus109{grid-column:2;grid-row:5;font-size:14px}
+ .settings109 #tdChoices{grid-column:1/-1;margin:1px 0 4px!important}
+}
+@media(orientation:landscape){
+ html.touch108 body.scene-lobby{--edge109:calc(env(safe-area-inset-right) + 14px);--edgeL109:calc(env(safe-area-inset-left) + 14px)}
+ html.touch108 body.scene-lobby :is(#meBtn,#lobShop,#kgBtn){left:var(--edgeL109)!important;width:126px!important}
+ html.touch108 body.scene-lobby :is(#survBtn,#tdBtn){left:auto!important;right:var(--edge109)!important;width:126px!important}
+ html.touch108 body.scene-lobby #survBtn{top:calc(env(safe-area-inset-top) + 62px)!important}
+ html.touch108 body.scene-lobby #tdBtn{top:calc(env(safe-area-inset-top) + 116px)!important}
+ html.touch108 body.scene-lobby #setBtn{right:var(--edge109)!important}
+ html.touch108 body.scene-lobby :is(#actBtn,#lobDash){zoom:1;bottom:calc(18px + env(safe-area-inset-bottom));width:69px;height:69px;right:calc(var(--edge109) + 12px)}
+ html.touch108 body.scene-lobby #actBtn.on~#lobDash,html.touch108 body.scene-lobby:has(#actBtn.on) #lobDash{right:calc(var(--edge109) + 92px)}
+ html.touch108 body.scene-lobby #lobDash img{width:45px;height:45px}
+}
+html.touch108 body.scene-lobby :is(#meBtn,#lobShop,#kgBtn,#survBtn,#tdBtn){white-space:nowrap;padding-inline:7px!important;gap:6px!important;box-sizing:border-box;justify-content:flex-start;font-size:16px}
+html.touch108 body.scene-lobby :is(#meBtn,#lobShop,#kgBtn,#survBtn,#tdBtn)>span{white-space:nowrap}
+@media(orientation:landscape){
+html.touch108 body.scene-lobby #meBtn{top:calc(env(safe-area-inset-top) + 62px)}
+html.touch108 body.scene-lobby #lobShop{top:calc(env(safe-area-inset-top) + 116px)}
+html.touch108 body.scene-lobby #kgBtn{top:calc(env(safe-area-inset-top) + 170px)!important}
+}
 </style></head>
 <body class="scene-title">
 <div id="stage">
@@ -4759,7 +4814,7 @@ html.touch108 body.scene-lobby #lobDash,html.touch108 #actBtn.on{display:block}
 <section id="tdDim" hidden role="dialog" aria-modal="true" aria-label="디펜스">
  <div id="tdFrame">
   <div id="tdHud">
-   <div class="tdStat"><svg viewBox="0 0 24 24"><path fill="#fc574b" d="M12 22C8 18 1 14 1 7A6 6 0 0 1 12 4 6 6 0 0 1 23 7Q23 14 12 22"/><path fill="#ffb098" d="M3 9Q3 3 9 4Q5 5 3 9"/></svg><span id="tdLifeLabel"></span><b id="tdLife"></b></div>
+   <div class="tdStat" role="img"><span id="tdLife"></span></div>
    <button id="tdGo"><span id="tdWave"></span><b id="tdAction"></b><i id="tdProgress"></i></button>
    <button id="tdPause"><svg viewBox="0 0 24 24" width="25" height="25"><path d="M10 1H14L15 4 17 5 20 4 22 7 20 10 21 12 23 14 22 17 18 17 17 19 17 22 13 23 11 20 9 20 6 22 3 19 4 16 3 14 0 13 0 10 3 9 4 7 3 4 6 2 9 4Z M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12" fill="currentColor" fill-rule="evenodd"/></svg></button>
   </div>
@@ -4948,7 +5003,7 @@ decel:960,turnMul:1.6,dashSpeed:240,dashTime:.18,dashEase:.6,dashCarry:1.25,buff
 tmpHeart:10,tmpMax:3,maxHearts:10},stoneMagnet:40,evo:{after:5,r:10,need:4,warn:3,hp:1.5,size:1.5,bonus:3,every:.2},feel:{dashIframes:.1,armorIframes:.4,stagger:.4,comboWindow:2.5,comboMarks:[10,25,50,100,200],comboGuard:{at:50,inv:1,heal:1,healCd:25},multiWindow:.4,multiMin:3,perfectR:6},earlyStone:{t:60,mul:2},devourAtk:{normal:.03,elite:.06}},DIFFS={easy:{name:"쉬움",desc:"적 체력 70% · 적이 천천히 늘어남 · 하트 +2",hp:.7,spawn:1.35,hearts:2,elite:60,chain:1},normal:{name:"보통",
 desc:"기준 난이도",hp:1,spawn:1,hearts:0,elite:45,chain:.85},hard:{name:"어려움",desc:"적 체력 160% · 성장할수록 적도 단단해짐 · 정예 자주·연속 공격",hp:1.6,spawn:.72,hearts:0,elite:18,chain:.5,grow:!0,attack:1}},SKINS={base:{name:"말랑 초록",cols:["#d6f79a","#76d14a","#3a9640"]},berry:{name:"딸기",cols:["#ffd3df","#ff5d87","#b33a6c"]},sky:{name:"하늘",cols:["#b0efff","#4f9cff","#3a5cc4"]},sun:{name:"해바라기",cols:["#fff4b8","#ffc84a","#e0873a"]},lilac:{
 name:"라벤더",cols:["#f4e4ff","#b993ee","#7a58bd"]},mint:{name:"청록",cols:["#a4f6ee","#22b9a9","#2a7c9c"]},hero:{name:"용사",cols:["#d8e6ff","#5470ff","#2b2f9e"]},peach:{name:"복숭아",cols:["#ffe3cf","#ff9a6b","#c95a45"],mana:15},night:{name:"밤하늘",cols:["#c9c4ff","#5b4bd6","#2c2380"],mana:25},lemon:{name:"레몬",cols:["#fbffc4","#e2f23a","#8fa31c"],mana:35},cursed:{name:"저주받은",cols:["#e6c6ff","#9b3fd9","#4e1f80"],curse:15}},COMBAT_FEEL={capturePower:1.15,captureSpeed:1.4,
-capturePierce:1,captureRadius:3.5,parryWindow:.1,focusTime:2.4,focusPower:1.65,focusSpeed:1.22,returnPower:.85,returnSpeed:1.15,strafeSpeed:1.22,strafeThreshold:.65,turn:2.25,brake:960,chainWindow:1.65,chainCount:3,dashRefund:.35,chainLock:3,normalStage:[83,96,110],bossHealth:[1680,2800,4280],opening:1.32,bossRecovery:.78,heartRate:[.5,.32,.5],clearHeal:1,counterWindow:.22,counterInv:.42,hurtInv:.92},UPDATE={ver:"10.8",label:"베타",notes:["보금자리에서 전초기지와 수호 골렘을 만들고 마당을 꾸며요","지하 왕국의 봉인을 풀고 거인의 심장을 복구해요","디펜스의 적이 더 튼튼해졌어요. 신화는 합성으로 얻어요","스토리와 폐쇄구역, 생존에 골렘과 원소 동물, 정령이 나타나요"]},CLEAR_PRIZES=[{id:"sproutGem",name:"새싹 보석",diff:"easy",need:3},{id:"tideCrown",name:"파도 왕관",diff:"normal",need:3},{id:"emberHorns",name:"불꽃 뿔",diff:"hard",need:3},{id:"aurora",name:"삼색 별관",need:12}],STAMPS112=[{id:"sunWing",name:"태양 날개",element:"fire"},{id:"shellPearl",name:"진주 조개",element:"water"},{id:"forestCap",name:"숲의 도토리",
+capturePierce:1,captureRadius:3.5,parryWindow:.1,focusTime:2.4,focusPower:1.65,focusSpeed:1.22,returnPower:.85,returnSpeed:1.15,strafeSpeed:1.22,strafeThreshold:.65,turn:2.25,brake:960,chainWindow:1.65,chainCount:3,dashRefund:.35,chainLock:3,normalStage:[83,96,110],bossHealth:[1680,2800,4280],opening:1.32,bossRecovery:.78,heartRate:[.5,.32,.5],clearHeal:1,counterWindow:.22,counterInv:.42,hurtInv:.92},UPDATE={ver:"10.9",label:"베타",notes:["화면을 돌려도 디펜스 배치와 적의 경로가 이어져요","디펜스 체력은 하트로, 소환 확률은 더 선명하게 표시해요","모바일 로비 버튼과 첫 실행 언어 선택을 정리했어요"]},CLEAR_PRIZES=[{id:"sproutGem",name:"새싹 보석",diff:"easy",need:3},{id:"tideCrown",name:"파도 왕관",diff:"normal",need:3},{id:"emberHorns",name:"불꽃 뿔",diff:"hard",need:3},{id:"aurora",name:"삼색 별관",need:12}],STAMPS112=[{id:"sunWing",name:"태양 날개",element:"fire"},{id:"shellPearl",name:"진주 조개",element:"water"},{id:"forestCap",name:"숲의 도토리",
 element:"grass"},{id:"starOrbit",name:"별의 궤도"}],BOSS_PRIZES=[{id:"shellHelm",name:"불사조 볏",element:"fire"},{id:"lureLamp",name:"청룡 구슬",element:"water"},{id:"stagAntler",name:"고목 뿔관",element:"grass"}],BOSS_REWARD={easy:60,normal:120,hard:240},CODEX_REWARDS=[{at:10,jelly:50},{at:25,jelly:100},{at:40,jelly:200},{hat:"explorerCap"}],HATS={...Object.fromEntries([...BOSS_PRIZES,{id:"explorerCap",name:"탐험가 모자"}].map(h3=>[h3.id,{name:h3.name,shop:!1,sink:2}])),...Object.
 fromEntries(STAMPS112.map(h3=>[h3.id,{name:h3.name,shop:!1,sink:2}])),...Object.fromEntries(CLEAR_PRIZES.map(h3=>[h3.id,{name:h3.name,shop:!1,sink:2}])),moonSlip:{name:"초승달 핀",rar:"rare",shop:!1,sink:2},moonRing:{name:"달무리 관",rar:"epic",shop:!1,sink:1},moonHelm:{name:"깊은 달 투구",rar:"legend",shop:!1,sink:2},santa:{name:"산타 모자",rar:"epic",shop:!1,sink:2},chef:{name:"요리사 모자",rar:"legend",shop:!1,egg:!0}},SHOP={name:"떠돌이 상인",slots:3,refresh:5},EXPLORE=
 {start:3,lock:15,reach:24,spawn:62,cost:1,stones:6,huntStones:5,jelly:20,hits:2,hitCd:.14,crystalStones:2,rarity:"legend",poolGain:3,poolReach:14,colors:{fire:"red",water:"blue",grass:"yellow"},layout:[["crystal",0,87],["cache",.46,128],["pool",1.57,116],["altar",3.14,100],["hunt",4.71,110]]},FORAGE={buffs:{atk:{name:"공격력 강화",desc:"공격력",v:.2,col:3},spd:{name:"이동 속도 강화",desc:"이동 속도",v:.15,col:5},haste:{name:"쿨타임 가속",desc:"쿨타임 회복",v:.2,col:7}},
@@ -10587,7 +10642,7 @@ setTimeout(()=>{busy&&el.style.display!=="none"&&(render.hold(0),fin())},4500)}f
 ""}catch{}if(seen===day||meta.total.runs-n<5||Date.now()-at12<864e5)return;let show=()=>{if(!(scene!=="lobby"||open2.length||busy)){if(!$("banner").hidden)return setTimeout(show,700);try{localStorage.setItem("moon10.bkDay",day)}catch{}$("bkTx").textContent=tr(at12?"저장 코드를 만든 뒤로 많이 진행했어요":"진행은 이 브라우저에만 저장돼요. 저장 코드를 챙겨 두세요"),B10.hidden=!1}};setTimeout(show,1600)}async function verCheck(){if(!(!/^https?:$/.test(location.
 protocol)||verNew||performance.now()-verAt<3e5)){verAt=performance.now();try{let u=new URL(location.href);u.hash="",u.search="?r="+Date.now();let r=await fetch(u,{cache:"no-store",headers:{Range:"bytes=0-1023"}});if(!r.ok||!r.body)return;let R=r.body.getReader(),{value}=await R.read();R.cancel().catch(()=>{});let v=/name="moon-ver" content="([\d.]+)"/.exec(new TextDecoder().decode((value||new Uint8Array).slice(0,1024)))?.[1];v&&parseFloat(v)>parseFloat(UPDATE.ver)&&(verNew=v,$("verTx").textContent=
 tr("새 버전이 있어요")+" · "+v)}catch{}}}function lobbyMake(){s=createLobby({skin,hat:hatOn(),flags:lobbyFlags(),portrait:VH>VW,hide:lobbyHide(),species:curSpecies(),deco:decoAt(meta.deco,VH>VW)}),s.lobby.city&&cityBind(s.lobby,s.flags)}function lobbyIn(){todo6(),setBgm("lobby"),syncRunBtn(),updNews()||featNews(),bkNudge(),s.lobby.v===2&&meta.total.runs===0&&tip("lobbyV2","모험은 워프 게이트에서 시작해요!",1)}function goLobby(){if(scene==="title"&&!document.body.classList.contains(
-"booted")){bootTap=!0;return}if(scene==="title"&&s?.lobby){busy=!0,s.lobby.realm?.firm(),document.body.classList.add("t-out"),play("aura113"),s.intro.go=1,setTimeout(()=>{if(busy=!1,s.intro=null,!s.lobby)return document.body.classList.remove("t-out");{let R=s.lobby.realm;R&&(R.quiet=0,R.foc=null)}document.body.classList.remove("t-out"),ov.hidden=!0,setScene("lobby"),lobbyIn(),document.body.classList.add("lob-in"),setTimeout(()=>document.body.classList.remove("lob-in"),500);let k=keyWait;keyWait=
+"booted")){bootTap=!0;return}if(scene==="title")finishLang109();if(scene==="title"&&s?.lobby){busy=!0,s.lobby.realm?.firm(),document.body.classList.add("t-out"),play("aura113"),s.intro.go=1,setTimeout(()=>{if(busy=!1,s.intro=null,!s.lobby)return document.body.classList.remove("t-out");{let R=s.lobby.realm;R&&(R.quiet=0,R.foc=null)}document.body.classList.remove("t-out"),ov.hidden=!0,setScene("lobby"),lobbyIn(),document.body.classList.add("lob-in"),setTimeout(()=>document.body.classList.remove("lob-in"),500);let k=keyWait;keyWait=
 null,k&&!open2.length&&performance.now()-k.t<2500&&lobbyKey(k.code)},1150);return}iris(()=>{WD4?.drop(),ov.hidden=!0,lobbyMake(),setScene("lobby"),lobbyIn()})}function world(){return WD4||(WD4=createRealm({city:0,lv:k=>townLv(meta,k),snow:XMAS,mem:coarse?24e6:34e6,chunks:80}),WD4.ev=k=>{scene!=="game"||open2.length||(k==="splash"?play("gooOn"):k==="giant"&&play("aura113"))}),WD4}function veil(f,fast){let F23=$("sfade"),me=++fadeN,t0=performance.now();F23.className="on";let go2=()=>{if(me!==fadeN)
 return;f?.(),redraw=!0;let w=()=>{if(me!==fadeN)return;let R=world();if((R.warm(18,60)|R.help()||performance.now()-t0<420)&&performance.now()-t0<1300)return setTimeout(w,16);F23.className=""};setTimeout(w,60)};fast?go2():setTimeout(go2,240)}function raidGo(){let field2=raidField(),o={...raidKit(meta),field:field2,bld:!!bldNow(),boon:boons(meta),want:wantNow(),myth:mythRoll(meta),story:curMode()==="story"?storyOpt():null};return saveMeta(),o}function bldRename(v){let b=bldL()[bldEdit];if(b){let t=String(
 v||"").replace(/[<>&"]/g,"").trim().slice(0,10);t?b.nm=t:delete b.nm,saveMeta()}bldEdit=-1,drawBld(),drawBldRow()}function drawBld(){let B10=bldL(),row=b=>`<img class="bel" src="${belPic(b)}" alt=""><div><b>${bldName(b)}</b><div class="bic2">${bldIcons(b,7)}</div></div>`;$("bldDim").querySelector("h2 .grow").textContent=tr(bldMng?"빌드 관리":"빌드 저장"),$("bldMe").hidden=bldMng,bldMng||($("bldMe").innerHTML=row({el:s.el.id,deck:s.log22,evo:s.evo99||null})),$("bldList").innerHTML=B10.map(
@@ -11076,20 +11131,21 @@ function trainingField1004(sound,random=Math.random){
  function layout(wide,initial=false){
   if(!initial&&landscape===wide)return;
   landscape=wide;
-  const left=.8,right=wide?8.8:5.8,bottom=wide?6.5:9.5,c=(left+right)/2;
+  const left=.8,right=5.8,bottom=9.5,c=(left+right)/2;
   path=[[c+.7,top],[right-.5,top],[right,top+.5],[right,bottom-.5],[right-.5,bottom],[left+.5,bottom],[left,bottom-.5],[left,top+.5],[left+.5,top],[c-.7,top]];
   length=0;
   for(let i=0;i<path.length;i++){
    let p=path[i],a=path[i-1];if(a)length+=Math.hypot(p[0]-a[0],p[1]-a[1]);p.push(length)
   }
+  if(wide)path=path.map(([x,y,d])=>[10.3-y,x+.7,d]);
   if(initial)return;
   D.path=path;D.length=length;for(let i=0;i<28;i++)tiles06[i]=makePos06(i);
-  for(let e of D.foes)pos(e.d,e);
+  for(let e of D.foes){pos(e.d,e);if(e.rx!=null)[e.rx,e.ry]=wide?[-e.ry,e.rx]:[e.ry,-e.rx]}
   for(let b of [...D.fx,...D.shots]){
-   [b.x,b.y]=wide?[10.3-b.y,b.x+.7]:[b.y-.7,10.3-b.x];
+   if(b.a!=null)b.a+=wide?Math.PI/2:-Math.PI/2;[b.x,b.y]=wide?[10.3-b.y,b.x+.7]:[b.y-.7,10.3-b.x];
    if(b.u){[b.ox,b.oy]=wide?[10.3-b.oy,b.ox+.7]:[b.oy-.7,10.3-b.ox];[b.dx,b.dy]=wide?[-b.dy,b.dx]:[b.dy,-b.dx]}
   }
-  for(let u of grid)if(u){u.aim=null;u.hit=10;u.view={};u.st="walk"}
+  for(let u of grid)if(u)[u.dx,u.dy]=wide?[-u.dy,u.dx]:[u.dy,-u.dx]
  }
  layout(false,true);
  function pos(d,out={}){
@@ -11097,7 +11153,7 @@ function trainingField1004(sound,random=Math.random){
    let a=path[i-1],b=path[i];if(d>b[2])continue;
    let f=(d-a[2])/(b[2]-a[2]);out.x=a[0]+(b[0]-a[0])*f;out.y=a[1]+(b[1]-a[1])*f;out.dx=b[0]-a[0];out.dy=b[1]-a[1];return out
   }
-  return {x:path.at(-1)[0],y:top,dx:1,dy:0}
+  return Object.assign(out,{x:path.at(-1)[0],y:path.at(-1)[1],dx:landscape?0:1,dy:landscape?1:0})
  }
  const makePos06=i=>landscape?{x:X+6-Math.floor(i/4),y:Y+i%4}:{x:X+i%4,y:Y+Math.floor(i/4)},outer=i=>i<4||i>=24||i%4===0||i%4===3;
  const tiles06=Array.from({length:28},(_,i)=>makePos06(i)),spot=i=>tiles06[i];
@@ -11492,7 +11548,9 @@ function installDefense1004(){
    line(g,x-.36,y-.433,x+.3,y-.433,.022,n?"#bcd29f80":"#8db0aa68");
    
   }
-  for(let i=0;i<(wide?16:11);i++){
+  g.save();
+  if(wide){g.translate(10.3,.7);g.rotate(Math.PI/2);dx=0;center=3.3}
+  for(let i=0;i<11;i++){
    let x=.05+i*.60;rr(g,x,.3,.57,.47,.06,"#405e6a","#203d48");rr(g,x,.23,.57,.22,.055,"#708b96","#375765");
    rr(g,x+.04,.235,.49,.045,.015,"#95acae")
   }
@@ -11508,11 +11566,11 @@ function installDefense1004(){
    for(let j=0;j<4;j++)rr(g,x-.44,.83+j*.125,.88,.12,.015,["#45606d","#5c7580","#779097","#90a7ac"][j]);
    for(let sign of [-1,1])for(let j=0;j<3;j++)rr(g,x+sign*.49-.1,.55+j*.235,.2,.23,.032,"#697f85","#364955")
   }
-  g.restore();
   for(let i=0;i<2;i++){
    const x=center+(i?.7:-.7),y=.58,sign=i?1:-1;
    for(let j of [-1,1])line(g,x+j*.14,y-.075*sign,x,y+.09*sign,.068,"#fff")
   }
+  g.restore();g.restore();
  }
  function roadMarkers(g){
   const interval=D.length/5;
@@ -11531,11 +11589,11 @@ function installDefense1004(){
   if(!w||!h)return false;
   if(W!==w||H!==h||wide!==want||r!==dpr||lang0!==lang){
    W=w;H=h;wide=want;dpr=r;lang0=lang;
-   drag=null;D.layout(wide);still06=false;for(let i=0;i<28;i++)centers06[i]=pxy(D.spot(i));const bw=wide?9.6:6.6,bh=wide?7.31:10.31;
-   S=Math.min((wide?W-Math.min(210,W*.23):W)/bw,H/bh);L=(W-S*bw)/2;U=(H-S*bh)/2;
+   drag=null;D.layout(wide);still06=false;for(let i=0;i<28;i++)centers06[i]=pxy(D.spot(i));const bw=wide?10.31:6.6,bh=wide?6.6:10.31;
+   S=Math.min((wide?W-Math.min(210,W*.23):W)/bw,H/bh);L=(W-S*bw)/2;U=(H-S*bh)/2-(wide?.7*S:0);
    if(wide){
     const wing=Math.min(Math.max(104,W*.17),172);
-    L=Math.max(L,wing+7);root.style.setProperty("--wing",wing+"px")
+    L=Math.min(W-S*bw,Math.max(L,wing+7));root.style.setProperty("--wing",wing+"px")
    }
    base.width=board.width=Math.round(W*r);base.height=board.height=Math.round(H*r);terrain()
   }
@@ -11812,7 +11870,7 @@ function installDefense1004(){
     oval(g,x+Math.cos(a)*r,y+Math.sin(a)*r,.04,.066,f.type==="merge"?"#fff3a9":inks[f.el],a)
    }g.globalAlpha=1
   }
-  if(D.hurt>0){let [x,y]=trPt(wide?4.1:2.6,1.38);oval(g,x,y,.44,.44,"#ff62527a")}
+  if(D.hurt>0){let [x,y]=trPt(...(wide?[8.92,3.3]:[2.6,1.38]));oval(g,x,y,.44,.44,"#ff62527a")}
   if(drag?.moved&&u){
    let [x,y]=trPt(drag.x,drag.y);g.save();g.globalAlpha=.93;
    let k=mobFrame(defScene,u),tilt=reduced.matches?0:drag.tilt;
@@ -11862,14 +11920,19 @@ function installDefense1004(){
   let key=[D.money,D.life,D.wave,D.phase,Math.ceil(D.rest),D.speed,sel,q?.id,q?.rank,notice,D.done,lang].join("/");
   if(cache===key)return;
   if(cache){
-   if($("tdLife").textContent!==String(D.life))bounce($("tdLife").parentNode,1.3);
+   if($("tdLife").dataset.hp!==String(D.life))bounce($("tdLife").parentNode,1.3);
    if($("tdGold").textContent!==String(D.money)&&D.money>=D.cost&&Number($("tdGold").textContent)<D.cost)bounce($("tdBuy"),.54);
    if($("tdWave").textContent!==T("웨이브 ","Wave ","ウェーブ ")+D.wave)bounce($("tdGo"))
   }
   cache=key;
   const count=Math.ceil(Math.max(0,D.rest));
   show("tdWave",T("웨이브 ","Wave ","ウェーブ ")+D.wave);
-  show("tdLifeLabel",T("체력","HP","体力"));show("tdLife",D.life);show("tdGold",D.money);
+  const hearts=$("tdLife");
+  if(hearts.dataset.hp!==String(D.life)){
+   hearts.dataset.hp=D.life;
+   hearts.innerHTML=Array.from({length:5},(_,i)=>'<i class="h'+(i<D.life?'':' empty')+'"><b></b><b></b></i>').join("");
+   hearts.parentNode.setAttribute("aria-label",T("체력 ","HP ","体力 ")+D.life+"/5")
+  }show("tdGold",D.money);
   $("tdWallet").classList.toggle("long",String(D.money).length>5);
   show("tdBonus",rest&&D.interest?"+"+D.interest:"");show("tdCost",D.cost);
   $("tdBuy").disabled=D.money<D.cost||D.grid.every(Boolean);
@@ -11932,14 +11995,21 @@ function installDefense1004(){
  }
  function panel(kind){
   if(kind==="help")return tutorial();
-  modal=kind;drag=null;let end=kind==="won"||kind==="lost";
+  shade.classList.toggle("settings109",kind==="pause");modal=kind;drag=null;let end=kind==="won"||kind==="lost";
   shade.hidden=false;$("tdOut").hidden=false;$("tdOptions").hidden=kind!=="pause";
   show("tdTitle",end?(kind==="won"?T("수비 성공","Victory","防衛成功"):T("수비 실패","Defeat","防衛失敗")):T("디펜스 설정","Defense settings","防衛設定"));
   $("tdBody").innerHTML="<p>"+T("웨이브 ","Wave ","ウェーブ ")+D.wave+" / "+D.lastWave+"   ·   "+T("처치 ","Kills ","撃破 ")+D.kills+"   ·   "+T("통과 ","Leaks ","通過 ")+D.leaks+"</p><p>"+
     T("테스트 모드예요. 로비로 나가면 이번 수비는 저장되지 않아요.","Test mode. Leaving discards this match.","お試しモード。ロビーに戻るとこの防衛は保存されません。")+'</p>'+(kind==="pause"?'<strong id="tdTune"></strong>':'');
   if(!end&&kind==="pause"){
    const cur=D.chances(D.wave);
-   $("tdBody").innerHTML+='<p><strong>'+T("현재 소환 확률","Current summon rates","現在の召喚確率")+'</strong></p><div id="tdRates108">'+cur.map((v,i)=>'<span>'+rank({rank:i+1})+'<b>'+v+'%</b></span>').join("")+'</div><p>'+T("신화는 합성으로만 얻어요.","Mythic requires merging.","神話は合成限定。")+'</p><p>'+T("웨이브 공격 보너스 +","Wave attack bonus +","ウェーブ攻撃力 +")+Math.round((D.training(D.wave)-1)*100)+'%</p>'
+   $("tdBody").innerHTML=`
+    <div class="stats109">${[[T("웨이브","Wave","ウェーブ"),D.wave+" / 80"],[T("처치","Kills","撃破"),D.kills],[T("통과","Leaks","通過"),D.leaks]].map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join("")}</div>
+    <div class="rates109"><strong>${T("소환 확률","Summon rates","召喚確率")}</strong>
+    <div id="tdRates108">${cur.map((v,i)=>'<span>'+rank({rank:i+1})+'<b>'+v+'%</b></span>').join("")}</div>
+    <small>${T("신화는 합성으로만 획득","Merge to obtain Mythic","神話は合成限定")}</small></div>
+    <div class="bonus109">${T("웨이브 공격 보너스","Wave attack bonus","攻撃ボーナス")} <b>+${Math.round((D.training(D.wave)-1)*100)}%</b></div>
+    <strong id="tdTune"></strong>
+    <small class="notice109">${T("로비로 나가면 이번 수비는 저장되지 않아요.","Leaving discards this match.","ロビーに戻ると保存されません。")}</small>`
   }
   $("tdResume").hidden=end;$("tdReset").hidden=false;
   show("tdResume",T("계속","Resume","再開"));show("tdReset",T("다시 시작","Restart","再挑戦"));show("tdOut",T("로비로","Lobby","ロビー"));
@@ -12434,8 +12504,13 @@ window.addEventListener("keydown",e=>{
 
 lobN=0,lobDt=
 0;updPending=!1;{let v=null;try{v=localStorage.getItem("moon10.ver")}catch{}let old=v!=null;try{old=old||!!localStorage.getItem("moon10.meta")}catch{}if(v!==UPDATE.ver)if(old)updPending=!0,$("updList").innerHTML=UPDATE.notes.map(n=>`<li>${n}</li>`).join("");else try{localStorage.setItem("moon10.ver",UPDATE.ver)}catch{}}document.addEventListener("touchmove",e=>{let el=e.target;if(el.closest?.("#savePg"))return;for(;el&&el!==document.body;){if(el.scrollHeight>el.clientHeight+1&&/(auto|scroll)/.test(getComputedStyle(el).overflowY))
-return;el=el.parentElement}e.preventDefault()},{passive:!1});fit();requestAnimationFrame(loop3);try{installDefense1004()}catch(error){$("tdBtn").hidden=true;window.__logErr?.(String(error))};window.__moon={get errN(){return RSQ.all|0},get busy(){return busy},lq:n=>(n!=null&&(LQ.m=LQ.budget?"x":"high",lqSet(n,1)),LQ.m+LQ.lv+" "+(LQ.ms||0).toFixed(1)),get state(){return s},rects:atlas.rects,world:()=>world(),get scene(){return scene},start,goLobby,openDim,closeDim,interact,sprites:()=>Object.fromEntries([...render.bakes].map(([k,c])=>[k,c.toDataURL()]))};jelly2($("langBtn"),()=>openDim("langDim"),"click");ov.
-addEventListener("click",e=>{scene==="title"&&!open2.length&&!e.target.closest("button")&&goAction()});$$("[data-lang]").forEach(b=>jelly2(b,()=>{setLang(b.dataset.lang),drawLang(),kick(b,.4),setTimeout(()=>{open2.at(-1)==="langDim"&&closeDim()},180)},"tab"));drawLang();installI18n();stC=R=>R?.story&&R.story.ch<(R.top??10)?STORY[R.story.ch]:null,chN=n=>n>10?`${tr("되감기")} ${n-10}`:getLang()==="en"?"Ch. "+n:n+tr("장"),LX=()=>({ko:1,en:2,ja:3})[getLang()]||1,nm28=a=>a[LX()-1]||a[0],lvAt=H9=>{
+return;el=el.parentElement}e.preventDefault()},{passive:!1});fit();requestAnimationFrame(loop3);try{installDefense1004()}catch(error){$("tdBtn").hidden=true;window.__logErr?.(String(error))};window.__moon={get errN(){return RSQ.all|0},get busy(){return busy},lq:n=>(n!=null&&(LQ.m=LQ.budget?"x":"high",lqSet(n,1)),LQ.m+LQ.lv+" "+(LQ.ms||0).toFixed(1)),get state(){return s},rects:atlas.rects,world:()=>world(),get scene(){return scene},start,goLobby,openDim,closeDim,interact,sprites:()=>Object.fromEntries([...render.bakes].map(([k,c])=>[k,c.toDataURL()]))};function finishLang109(){
+  $("langBtn").hidden=true;
+  try{localStorage.setItem("moon.titleLang109","1")}catch{}
+ }
+ try{if(localStorage.getItem("moon.lang")||localStorage.getItem("moon.titleLang109")||!document.documentElement.classList.contains("first109"))finishLang109()}catch{}
+ jelly2($("langBtn"),()=>openDim("langDim"),"click");ov.
+addEventListener("click",e=>{scene==="title"&&!open2.length&&!e.target.closest("button")&&goAction()});$$("[data-lang]").forEach(b=>jelly2(b,()=>{setLang(b.dataset.lang),finishLang109(),drawLang(),kick(b,.4),setTimeout(()=>{open2.at(-1)==="langDim"&&closeDim()},180)},"tab"));drawLang();installI18n();stC=R=>R?.story&&R.story.ch<(R.top??10)?STORY[R.story.ch]:null,chN=n=>n>10?`${tr("되감기")} ${n-10}`:getLang()==="en"?"Ch. "+n:n+tr("장"),LX=()=>({ko:1,en:2,ja:3})[getLang()]||1,nm28=a=>a[LX()-1]||a[0],lvAt=H9=>{
 let n=H9.deck.length,p=H9.pts,xp=boons(meta).xp;for(let k=0;k<60;k++){let c=heroCost(n,xp);if(p<c)break;p-=c,n++}return[n+1]},lvMore=m=>{let n=legacy(m).hero.deck.length,p=m.hero.pts,k=0,xp=boons(m).xp;for(;;){let c=heroCost(n+k,xp);if(p<c||k>60)return[k,p,c];p-=c,k++}},lvNow=m=>legacy(m).hero.deck.length+1+lvMore(m)[0];avaURL=()=>meta.avatar==="santa"?vecURL("ava:santa:"+skin,20,20):skinIco(skin);myName=()=>(meta.nick||"").replace(/[<>&]/g,"").trim(),lineTx=l=>{let x=l[LX()]||l[1],n=myName();if(!x.
 includes("{n}"))return x;if(n)return x.replace("{n}",n);let y=x.replace(/^\{n\}[,、]\s*/,"");return y[0].toUpperCase()+y.slice(1)},TK=null,tkT=0;TOWN262=[["t","주워 온 유실물을 바치면 무너진 왕국이 하나씩 되살아난단다.","Offer the junk you bring back, and the ruined kingdom comes back piece by piece.","拾ってきた古物を捧げれば、崩れた王国がひとつずつよみがえるのじゃ。"],["t","살아난 곳에서는 네게 쓸모 있는 물건도 만들어 줄 게야.",
 "The places you revive will make useful things for you, too.","よみがえった場所では、おぬしの役に立つ物も作ってくれるぞ。"],["t","모자란 유실물은 걱정 말거라. 바치기를 누르면 내가 경매장에서 사다 놓으마.","Don't worry about missing junk. Tap Offer and I'll buy it at the auction.","足りん古物は心配いらんぞ。捧げるを押せば、わしが競売所で買うておいてやろう。"]];TWU={},twURL=k=>TWU[k]??=vecURL(k,96,72),
